@@ -3,11 +3,10 @@
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#111111"><title>赤外線重心シンセ 買い物リスト</title>
 <style>
 body{font-family:system-ui,sans-serif;margin:0;background:#f4f4f4;color:#111}
-header{position:sticky;top:0;background:#111;color:#fff;padding:10px 12px;z-index:5;transition:padding .2s}
-header.mini{padding:6px 12px}
+header{background:#111;color:#fff;padding:10px 12px}
 h1{font-size:17px;margin:0}
 .sub{font-size:12.5px;opacity:.85;line-height:1.5;margin-top:4px}
-header.mini .sub,header.mini .filters{display:none}
+#stickybar{position:sticky;top:0;background:#111;color:#fff;padding:6px 12px;z-index:5}
 .bar{height:8px;background:#444;border-radius:4px;margin:7px 0 4px;display:flex;overflow:hidden}.fill{height:100%;background:#4caf50;width:0}.fillng{height:100%;background:#e53935;width:0}
 #count{font-size:13px}
 .filters{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
@@ -31,11 +30,11 @@ main{padding:10px;max-width:800px;margin:auto}
 </style></head><body>
 <header id="hdr"><h1>赤外線重心シンセ 買い物リスト</h1>
 <div class="sub">12/29 秋月年内最終営業 11:00〜18:00。開店直後に32番DC-DC→35番→15番→51番。タップ=購入済み、「買えなかった」ボタンで代案表示。</div>
-<div class="bar"><div class="fill" id="fill"></div><div class="fillng" id="fillng"></div></div><div id="count"></div>
+
 <div class="filters">
 <div class="dd"><button id="btnStatus"></button><div class="menu" id="menuStatus"></div></div>
 <div class="dd"><button id="btnStore"></button><div class="menu" id="menuStore"></div></div>
-</div></header>
+</div></header><div id="stickybar"><div class="bar"><div class="fill" id="fill"></div><div class="fillng" id="fillng"></div></div><div id="count"></div></div>
 <main><div class="note"><b>重要:</b> 単三4本直列をDC-DCに接続禁止（入力上限5.5V）。LM386に±12V両端24Vをかけない。はんだ付けは換気し、こて先は高温なので火傷注意。ICの向き（1番ピン）を確認。</div>
 <div id="list"></div>
 <div class="note"><b>記録の保存:</b> 区切りごとに記録コードをコピーしてメモ等へ。復元はコード貼り付け。<br>
@@ -56,8 +55,7 @@ function dropdown(btnId,menuId,options,get,set){
  btn.textContent=get()+' ▾';
 }
 document.addEventListener('click',()=>document.querySelectorAll('.menu').forEach(m=>m.classList.remove('open')));
-addEventListener('scroll',()=>{const h=document.getElementById('hdr');if(scrollY>160)h.classList.add('mini');else if(scrollY<30)h.classList.remove('mini')},{passive:true});
-document.getElementById('hdr').addEventListener('click',e=>{if(e.target.closest('.filters'))return;document.getElementById('hdr').classList.toggle('mini')});
+
 function render(){
  dropdown('btnStatus','menuStatus',['残り','全部','購入済み','買えなかった'],()=>fStatus,v=>fStatus=v);
  dropdown('btnStore','menuStore',['全店','秋月','千石','100均','ホームセンター'],()=>fStore,v=>fStore=v);
