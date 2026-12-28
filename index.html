@@ -27,6 +27,17 @@ main{padding:10px;max-width:800px;margin:auto}
 .alt{background:#ffebee;border-radius:6px;padding:6px 8px;margin-top:6px;font-size:13px}
 .ngbtn{margin-top:6px;border:1px solid #e53935;color:#e53935;background:#fff;border-radius:14px;padding:4px 10px;font-size:12.5px}
 .note{background:#fff8e1;border-radius:10px;padding:12px;margin:10px 0;font-size:14px;line-height:1.6}
+#mapbtn{position:fixed;right:16px;bottom:20px;width:58px;height:58px;border-radius:50%;border:0;background:#111;color:#fff;font-size:26px;box-shadow:0 4px 14px #0006;z-index:20}
+#mapmodal{display:none;position:fixed;inset:0;background:#000e;z-index:30;flex-direction:column}
+#mapmodal.open{display:flex}
+.maptabs{display:flex;gap:6px;padding:10px;align-items:center}
+.maptabs button{border:0;border-radius:16px;padding:8px 14px;background:#333;color:#fff;font-size:15px}
+.maptabs button.on{background:#4caf50}
+#mapclose{margin-left:auto;background:#555}
+#mapbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff;margin:0 8px 8px;border-radius:10px}
+#mapbody img{width:100%;display:block}
+#mapbody img.zoom{width:250%;max-width:none}
+.maptext{padding:16px;font-size:15px;line-height:1.8;color:#111}
 </style></head><body>
 <header id="hdr"><h1>赤外線重心シンセ 買い物リスト</h1>
 <div class="sub">12/29 秋月年内最終営業 11:00〜18:00。開店直後に32番DC-DC→35番→15番→51番。タップ=購入済み、「買えなかった」ボタンで代案表示。</div>
@@ -78,4 +89,21 @@ function copyState(){const c=btoa(JSON.stringify(state));document.getElementById
 function restoreState(){const c=prompt('記録コードを貼り付け');if(!c)return;try{state=JSON.parse(atob(c.trim()));save();render()}catch(e){alert('コードが読めませんでした')}}
 render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-</script></body></html>
+</script><button id="mapbtn" aria-label="地図">🗺️</button>
+<div id="mapmodal"><div class="maptabs">
+<button data-t="1f" class="on">秋月1F</button><button data-t="2f">秋月2F</button><button data-t="loc">位置関係</button>
+<button id="mapclose">✕ 閉じる</button></div>
+<div id="mapbody"></div></div>
+<script>
+const MAPS={
+ '1f':'<img src="img/map-1f.jpg" alt="秋月1F店内マップ"><div class="maptext">画像タップで拡大／縮小。出典: 秋月電子公式「秋葉原店 お買物案内」PDF</div>',
+ '2f':'<div class="maptext"><b>2Fの公式マップはPDFにありませんでした。</b><br>・2Fへは1F出入口付近、51番棚の横「←2Fへ」から<br>・このリストの2F商品: スピーカ・ミニジャック（73番付近）、熱収縮チューブ（66番付近）<br>・精算は各階のレジで（1Fは中央の精算レジ）</div>',
+ 'loc':'<img src="img/map-location.jpg" alt="秋葉原 位置図"><div class="maptext">画像タップで拡大／縮小。秋月はJR秋葉原駅 電気街口から中央通り方面、徒歩数分。千石電商も秋月から徒歩数分の距離です。出典: 秋月電子公式「秋葉原店 お買物案内」PDF</div>'};
+const mm=document.getElementById('mapmodal'),mb=document.getElementById('mapbody');
+function showMap(t){mb.innerHTML=MAPS[t];mb.scrollTop=0;document.querySelectorAll('.maptabs button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+ const img=mb.querySelector('img');if(img)img.onclick=()=>img.classList.toggle('zoom');}
+document.getElementById('mapbtn').onclick=()=>{mm.classList.add('open');showMap('1f')};
+document.getElementById('mapclose').onclick=()=>mm.classList.remove('open');
+document.querySelectorAll('.maptabs button[data-t]').forEach(b=>b.onclick=()=>showMap(b.dataset.t));
+</script>
+</body></html>
