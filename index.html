@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>赤外線重心シンセ 買い物リスト</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#111111">
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#f4f4f4;color:#111}
+header{position:sticky;top:0;background:#111;color:#fff;padding:12px;z-index:2}
+h1{font-size:18px;margin:0 0 6px}.sub{font-size:13px;opacity:.85;line-height:1.5}
+.bar{height:10px;background:#444;border-radius:5px;margin:8px 0}.fill{height:100%;background:#4caf50;border-radius:5px;width:0}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+button{border:0;border-radius:16px;padding:7px 12px;background:#333;color:#fff;font-size:14px}
+button.on{background:#4caf50}
+main{padding:10px;max-width:800px;margin:auto}
+.item{background:#fff;border-radius:10px;padding:12px;margin:8px 0;display:flex;gap:10px;align-items:flex-start;box-shadow:0 1px 3px #0002}
+.item.done{opacity:.45}.item.done .name{text-decoration:line-through}
+.check{font-size:26px;line-height:1;min-width:34px;text-align:center}
+.name{font-weight:700;font-size:16px}.meta{font-size:13px;color:#444;line-height:1.5;margin-top:2px}
+.urgent{color:#c00;font-weight:700}.store{display:inline-block;background:#e8f0fe;border-radius:4px;padding:1px 6px;font-size:12px}
+.note{background:#fff8e1;border-radius:10px;padding:12px;margin:10px 0;font-size:14px;line-height:1.6}
+</style></head><body>
+<header><h1>赤外線重心シンセ 買い物リスト</h1>
+<div class="sub">12/29 秋月年内最終営業 11:00〜18:00。開店直後に32番DC-DC→35番→15番→51番。タップで購入済み記録（端末に保存、オフライン可）。</div>
+<div class="bar"><div class="fill" id="fill"></div></div><div id="count"></div>
+<div class="filters" id="filters"></div></header>
+<main><div class="note"><b>重要:</b> 単三4本直列をDC-DCに接続禁止（入力上限5.5V）。LM386に±12V両端24Vをかけない。TL074が無ければLM324代用。LM13700が無ければ割り算なし簡易版＋V13700M通販。3340系が無ければNE555/オペアンプVCO自作。</div>
+<div id="list"></div></main>
+<script>
+const ITEMS=[["赤外線LED 940nm 5mm", "10個入×3袋", "秋月", "1F 50番B列 / 112612", "赤外線発射", 0, 1], ["フォトトランジスタ 940nm 5mm", "10個入×3袋", "秋月", "1F 31番4段目 / 104211", "赤外線受光", 0, 1], ["電解コンデンサ10µF", "20個", "秋月", "1F 10番C段 / 117897", "電源・エンベロープ", 0, 1], ["電解コンデンサ100µF", "10個", "秋月", "1F 10番C段 / 117877", "電源安定化", 0, 1], ["NE555", "2個", "秋月", "1F 11番上段引出 / 114051", "発振・変調実験", 0, 1], ["±12V DC-DCコンバーター", "1個", "秋月", "1F 32番2段目 / 112337", "単三3本から±12V生成。在庫2・最優先。単三4本直列は禁止", 1, 0], ["セラミック1nF", "10個分", "秋月", "1F 35番2段目 / 116529", "発振器・フィルタ。在庫3パック", 1, 0], ["セラミック10nF", "20個分", "秋月", "1F 35番2段目 / 116533", "555・フィルタ。在庫5パック", 1, 0], ["半固定抵抗10k", "15個", "秋月", "1F 15番上段引出 / 114862", "オフセット・閾値調整。在庫5、不足は千石", 1, 0], ["電池ボックス単3×3 スイッチ付", "2個", "秋月", "1F 51番台車売場 / 112240", "LED系・演算系電源", 1, 0], ["ブレッドボード同等品", "3〜4枚", "秋月", "1F 6番 / EIC-801は100315", "試作。EIC-801在庫0表示、同等品可", 0, 0], ["ジャンパ線セット", "2セット", "秋月", "1F 6番 / 130088", "配線", 0, 0], ["可変抵抗10k Bカーブ", "2個", "秋月", "1F 7番 / 118292", "カットオフ・実験", 0, 0], ["可変抵抗100k Bカーブ", "2個", "秋月", "1F 7番 / 131195", "フィルタ・実験", 0, 0], ["可変抵抗10k Aカーブ", "2個", "秋月", "1F 7番", "音量調整", 0, 0], ["電解コンデンサ470µF", "5個", "秋月", "1F 10番付近", "スピーカ出力・電源安定化。25V耐圧以上", 0, 0], ["電解コンデンサ1000µF", "2個", "秋月", "1F 10番付近", "電源安定化", 0, 0], ["LM324 DIP14", "2個", "秋月", "1F 13番上段引出 / 114055", "オペアンプ・TL074代用", 0, 0], ["LM393 DIP8", "2個", "秋月", "1F 13番上段引出 / 116987", "遮光・ゲート判定", 0, 0], ["抵抗10Ω・100Ω・150Ω・330Ω・470Ω", "各20〜30本以上", "秋月", "1F 15〜16番", "LED電流制限・保護", 0, 0], ["抵抗2.2k・22k・47kΩ", "各20本以上", "秋月", "1F 15〜16番", "感度・増幅率調整", 0, 0], ["カーボン抵抗220Ω 100本入", "1袋", "秋月", "1F 16番下段引出 / 125221", "LED電流制限", 0, 0], ["カーボン抵抗1kΩ 100本入", "1袋", "秋月", "1F 16番棚の上 / 125102", "センサ・増幅", 0, 0], ["カーボン抵抗10kΩ 100本入", "1袋", "秋月", "1F 16番 / 125103", "加算器。在庫0表示なら千石", 1, 0], ["カーボン抵抗100kΩ 100本入", "1袋", "秋月", "1F 16番下段引出 / 125104", "加算器・CV・OTA。在庫0表示なら千石", 1, 0], ["金属皮膜抵抗4.7kΩ", "50〜100本", "秋月", "1F 15番下段引出 / 108546", "センサ・バイアス。在庫0表示なら千石/カーボン代替", 1, 0], ["抵抗アソート", "1セット", "秋月", "1F 15〜16番付近", "不足補充・実験", 0, 0], ["SOP16→DIP変換基板", "5〜6枚", "秋月", "1F 20番下段引出 / 106541", "V13700M用", 0, 0], ["ピンヘッダ2.54mm 40ピン", "4本", "秋月", "1F 13番付近", "変換基板の脚", 0, 0], ["LM386 DIP8", "2個", "秋月", "1F 33番5段目 / 114548", "スピーカ駆動。±12V両端24Vをかけない", 0, 0], ["1N4148 50本入", "1袋", "秋月", "1F 34番2段目 / 100941", "クランプ", 0, 0], ["積層セラミック100nF 10個入", "5袋", "秋月", "1F 35番3段目 / 113582", "IC電源ノイズ除去", 0, 0], ["積層セラミック1µF", "10個", "秋月", "1F 35番3段目 / 108150", "平滑化・音声結合", 0, 0], ["セラミック100pF", "10個", "秋月", "1F 35番", "発振対策", 0, 0], ["セラミック47nF", "10個", "秋月", "1F 35番", "LM386安定化", 0, 0], ["2SC1815 20個入", "1袋", "秋月", "1F 36番4段目 / 117089", "トランジスタ", 0, 0], ["単三アルカリ乾電池", "12本", "秋月", "1F 53番付近", "電源・予備", 0, 0], ["スピーカ5cm 8Ω", "1個", "秋月", "2F 73番 / 116024", "音声出力", 0, 0], ["3.5mmステレオミニジャック", "2個", "秋月", "2F 73番付近", "ライン出力", 0, 0], ["黒色熱収縮チューブ6mm級", "1m程度", "秋月", "2F 66番付近", "遮光フード", 0, 0], ["黒色熱収縮チューブ8mm級", "1m程度", "秋月", "2F 66番付近", "遮光筒比較", 0, 0], ["ユニバーサル基板2.54mm", "2〜4枚", "秋月", "1F 20番", "センサバー・本番実装", 0, 0], ["単芯線0.5〜0.6mm複数色", "各2〜5m", "秋月", "配線材売場", "配線自作", 0, 0], ["赤・黒より線", "各2m程度", "秋月", "配線材売場", "電源配線", 0, 0], ["ワニ口クリップ付きコード", "1セット", "秋月", "配線材売場", "仮接続・測定", 0, 0], ["レバーコネクター3口", "4個程度", "秋月", "コネクタ売場", "電池線接続", 0, 0], ["ICソケット8/14/16ピン", "各10個程度", "秋月", "1F 13番付近 / 100035・100028・100029", "本番実装", 0, 0], ["可変抵抗用ツマミ", "4個", "秋月", "1F 7番付近 / 100253", "操作性", 0, 0], ["赤色LED・緑色LED", "各10個", "秋月", "1F 50番", "状態表示", 0, 0], ["LM13700 DIP版", "2〜4個", "千石", "千石電商", "OTA割り算・音量制御。本命。無ければ割り算なし簡易版＋V13700M通販", 1, 0], ["TL074 DIP14", "10個", "千石", "千石電商", "重心演算。無ければLM324代用", 0, 0], ["AS3340／V3340", "1個（あれば）", "千石", "千石電商", "VCO。無ければNE555/オペアンプVCO自作", 0, 0], ["欠けた抵抗値・半固定不足分", "不足分", "千石", "千石電商", "10k・100k・4.7k・半固定10kなど", 1, 0], ["温度調節付きはんだごて", "1本", "千石", "千石電商", "はんだ付け環境", 0, 0], ["こて台", "1個", "千石", "千石電商", "はんだごて置き場", 0, 0], ["はんだ0.5〜0.8mm", "1巻", "千石", "千石電商", "接合", 0, 0], ["フラックス", "1個", "千石", "千石電商", "はんだ付け補助", 0, 0], ["はんだ吸い取り線", "1巻", "千石", "千石電商", "修正", 0, 0], ["ニッパー", "1本", "千石", "千石電商", "切断", 0, 0], ["ワイヤストリッパー", "1本", "千石", "千石電商", "被覆剥き", 0, 0], ["ラジオペンチ", "1本", "千石", "千石電商", "脚曲げ", 0, 0], ["精密ピンセット", "1本", "千石", "千石電商", "小型IC位置合わせ", 0, 0], ["精密ドライバーセット", "1セット", "千石", "千石電商", "調整・ネジ", 0, 0], ["デジタルテスター", "1台", "千石", "千石電商", "電圧・抵抗・導通・ダイオード", 0, 0], ["はんだ付け練習用基板／キット", "1個", "千石", "千石電商", "練習", 0, 0], ["黒色ストロー・筒", "1組", "100均", "100円ショップ", "遮光フード簡易版", 0, 0], ["黒色絶縁テープ", "1巻", "100均", "100円ショップ", "仮固定・遮光", 0, 0], ["小物収納ケース", "1〜2個", "100均", "100円ショップ", "部品整理", 0, 0], ["チャック付き小袋", "1セット", "100均", "100円ショップ", "部品分類", 0, 0], ["MDF板（底板A3程度）", "1枚", "ホームセンター", "ホームセンター", "本体底板", 0, 0], ["アルミアングル", "必要長", "ホームセンター", "ホームセンター", "バー固定", 0, 0], ["M3ネジ・ナット・スペーサー", "1セット", "ホームセンター", "ホームセンター/千石", "フレーム・基板固定", 0, 0], ["結束バンド", "1袋", "ホームセンター", "ホームセンター/100均", "配線整理", 0, 0], ["【回転する場合】剛性フレーム材", "一式", "ホームセンター", "ホームセンター", "LED・センサー17cm保持", 0, 0], ["【回転する場合】回転軸・軸受け", "両端分", "ホームセンター", "ホームセンター/千石", "回転機構", 0, 0], ["【回転する場合】ロック用ノブネジ・クランプ", "一式", "ホームセンター", "ホームセンター/千石", "角度固定", 0, 0], ["【回転する場合】柔軟な多芯ケーブル", "必要長", "千石", "千石電商", "回転分の配線余裕", 0, 0]];
+let state=JSON.parse(localStorage.getItem('akiduki-state')||'null');
+if(!state){state={};ITEMS.forEach((it,i)=>{if(it[6])state[i]=1});save();}
+function save(){localStorage.setItem('akiduki-state',JSON.stringify(state))}
+let filter='残り';
+const stores=['残り','全部','秋月','千石','100均','ホームセンター','購入済み'];
+const fdiv=document.getElementById('filters');
+stores.forEach(s=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>{filter=s;render()};b.dataset.s=s;fdiv.appendChild(b)});
+function render(){
+ document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('on',b.dataset.s===filter));
+ const done=ITEMS.filter((_,i)=>state[i]).length;
+ document.getElementById('count').textContent=`購入済み ${done} / ${ITEMS.length}　残り ${ITEMS.length-done}`;
+ document.getElementById('fill').style.width=(done/ITEMS.length*100)+'%';
+ const list=document.getElementById('list');list.innerHTML='';
+ ITEMS.forEach((it,i)=>{
+  const [name,qty,store,place,role,urg]=it;const d=!!state[i];
+  if(filter==='残り'&&d)return; if(filter==='購入済み'&&!d)return;
+  if(!['残り','全部','購入済み'].includes(filter)&&store!==filter)return;
+  const div=document.createElement('div');div.className='item'+(d?' done':'');
+  div.innerHTML=`<div class="check">${d?'✅':'⬜'}</div><div><div class="name">${urg?'<span class="urgent">★</span> ':''}${name}</div><div class="meta"><span class="store">${store}</span> ${qty} ／ ${place}<br>${role}</div></div>`;
+  div.onclick=()=>{state[i]=d?0:1;save();render()};
+  list.appendChild(div);
+ });
+}
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
