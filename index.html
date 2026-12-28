@@ -56,10 +56,7 @@ function dropdown(btnId,menuId,options,get,set){
  btn.textContent=get()+' ▾';
 }
 document.addEventListener('click',()=>document.querySelectorAll('.menu').forEach(m=>m.classList.remove('open')));
-let lastY=0;
-addEventListener('scroll',()=>{const y=scrollY;const h=document.getElementById('hdr');
- if(y<40)h.classList.remove('mini');else if(y>lastY+4)h.classList.add('mini');else if(y<lastY-4)h.classList.remove('mini');
- lastY=y;},{passive:true});
+addEventListener('scroll',()=>{const h=document.getElementById('hdr');if(scrollY>160)h.classList.add('mini');else if(scrollY<30)h.classList.remove('mini')},{passive:true});
 document.getElementById('hdr').addEventListener('click',e=>{if(e.target.closest('.filters'))return;document.getElementById('hdr').classList.toggle('mini')});
 function render(){
  dropdown('btnStatus','menuStatus',['残り','全部','購入済み','買えなかった'],()=>fStatus,v=>fStatus=v);
