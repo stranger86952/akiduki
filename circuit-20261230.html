@@ -36,7 +36,7 @@ b.model{font-weight:800;background:#fff59d;padding:0 3px;border-radius:3px}
 <div class="sub">目標は回路完成だけ。筐体素材・固定用品は後日。発表は2027-01-18へずらす前提。</div>
 <a class="navbtn" href="index.html">← 既存リスト（12/29 秋月ほか全109項目）へ戻る<small>購入記録はそちらと別々に保存されます。タップで移動</small></a>
 </header>
-<div id="progress">購入チェック 0 / 11</div>
+<div id="progress">購入チェック 0 / 14</div>
 <main>
 <section class="card warn">
 <h2>最初に読む注意</h2>
@@ -45,7 +45,8 @@ b.model{font-weight:800;background:#fff59d;padding:0 3px;border-radius:3px}
 <li>ICは<b>DIP形状</b>を買ってください。表面実装品（SMD、SOP、SOICなど）はブレッドボードへ直接挿せません。</li>
 <li>型番が似ていても別物です。特に<b class="model">74HC4066</b>は<b class="model">TC4066BP</b>／<b class="model">CD4066B</b>の安易な代替にしないでください。使える電源電圧の条件が違います。</li>
 <li>買う前に、袋の型番・ピン数・形状をこのページの写真と照合してください。分からなければ店員に型番を見せて確認するのが安全です。</li>
-<li>合計は既知価格で約<b>11,437円</b>です（<b class="model">MJ-074N</b>ライン出力ジャック込み・購入確定）。</li>
+<li>合計は必須分で約<b>11,944円</b>です（<b class="model">MJ-074N</b>ライン出力ジャック、ヒューズ＋ホルダー込み）。条件付きの精密ドライバー（600円）も買う場合は約<b>12,544円</b>です。全14行のうち必須13品＋条件付き1品です。</li>
+<li><b>電源ヒューズ（1A）とホルダーを追加しました。</b>電池の＋線に直列に入れて短絡から守る必須部品です。精密ドライバーは、家に精密マイナスドライバーが無い場合だけ買ってください。</li>
 </ul>
 </section>
 
@@ -117,6 +118,37 @@ b.model{font-weight:800;background:#fff59d;padding:0 3px;border-radius:3px}
 <li><b>NKK</b> <b class="model">M-N22S1ES</b>（千石・930円）：2極双投、<b>ON-ON</b>、はんだ端子、<b>DC30V 4A</b>、取付穴φ6.5。棚在庫数量は未確認。<a href="https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=EEHD-68GM" target="_blank" rel="noopener">千石公式ページ</a></li>
 <li><b>Nidec</b> <b class="model">8E2021-Z</b>（千石・735円）：2極双投、<b>ON-OFF-ON</b>（中点OFF）、はんだ端子、<b>DC30V 4A</b>、取付径約φ6.5。中点で止まるとOFFになる点に注意。棚在庫数量は未確認。</li>
 </ul><div class="ng"><b>買わない：</b><b class="model">8Y2021-Z</b>等のモーメンタリ、1極のみの<b class="model">8A1011-Z</b>（2系統を同時に切れない）、DC定格不明品。</div></td></tr>
+
+<tr data-id="fuse"><td><label class="buy"><input type="checkbox"><span><span class="product">エーモン <b class="model">3661</b> ミニ管ヒューズ 1A ×1袋（5本入）</span>
+<!-- 画像出典: 千石電商公式商品ページ EEHD-5SS8 -->
+<img class="thumb" src="img/circuit/fuse-3661.jpg" alt="エーモン 3661 ミニ管ヒューズ1A 公式商品画像" loading="lazy"><span class="src">画像：千石電商公式</span>
+<div class="meta"><b>エーモン</b>／ミニ管／<b>1A</b>／約φ5.2×長さ約20mm／5本入／320円<br>秋葉原本店 地下1階／在庫拠点：秋葉原／管理コード：<b>EEHD-5SS8</b><br><span class="status confirmed">公式取扱い・価格・地下1階確認</span> <span class="status unconfirmed">店頭棚在庫数量は未確認</span><br><a href="https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=EEHD-5SS8" target="_blank" rel="noopener">千石公式ページ</a></div><div class="caution">袋に「<b>1A</b>」「<b>ミニ管</b>」「<b>5本入</b>」の表示があるもの。長さ約<b>20mm</b>で、下の<b class="model">FH-K20H</b>ホルダーに合う。予備が4本残る。</div></span></label></td>
+<td>単三3本電池の＋線に直列に入れ、配線ミスや短絡のときに切れて電池・配線・回路を守る短絡保護。電源スイッチとセットで必須。</td>
+<td><ul class="alt">
+<li>日本製線 <b class="model">FSL 250V 1A(EM)</b>（千石・63円）：φ5.2×20mm・タイムラグ・1本単位。<b class="model">FH-K20H</b>ホルダーにそのまま入る。棚在庫数量は未確認。</li>
+<li>日本製線 <b class="model">FCM 250V 1A(EM)8H02</b>（千石・58円）：φ5.2×20mm・普通溶断・<b>リード線付</b>（リード長25mm）。リードが邪魔でホルダー用ではなく、配線へはんだ付けで直付けする場合のみ。切れたら交換しにくい。棚在庫数量は未確認。</li>
+</ul><div class="ng"><b>買わない・しない：</b>10A／15Aのヒューズ（<b class="model">3664</b>等）を1Aの代わりにしない。長さ約30mmの管ヒューズ（<b class="model">3651</b>等、約φ6.4×30mm）を20mm用ホルダーへ入れない。<b>ヒューズなしで電池の短絡試験をしない。</b></div></td></tr>
+
+<tr data-id="fuse-holder"><td><label class="buy"><input type="checkbox"><span><span class="product"><b>ELPA</b> <b class="model">FH-K20H</b> ヒューズホルダー 20mm用 ビス取付型 ×1</span>
+<!-- 画像出典: 千石電商公式商品ページ EEHD-5NV6 -->
+<img class="thumb" src="img/circuit/fh-k20h.jpg" alt="ELPA FH-K20H ヒューズホルダー 公式商品画像" loading="lazy"><span class="src">画像：千石電商公式</span>
+<div class="meta"><b>朝日電器（ELPA）</b>／<b>20mm用</b>／ビス取付型／定格250V 6.3A以下／187円<br>秋葉原本店 地下1階／在庫拠点：秋葉原・大阪／管理コード：<b>EEHD-5NV6</b><br><span class="status confirmed">公式取扱い・価格・地下1階確認</span> <span class="status unconfirmed">店頭棚在庫数量は未確認</span><br><a href="https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=EEHD-5NV6" target="_blank" rel="noopener">千石公式ページ</a></div><div class="caution">上の<b class="model">3661</b>（約20mm）を挟んで固定し、切れたら差し替えられるようにする部品。端子へ配線をはんだ付けする。取付ビス・固定方法は現物で確認する。</div></span></label></td>
+<td>1Aヒューズを電池の＋線の途中に保持する。ヒューズ単体では配線に組み込めないので、ヒューズとセットで必須。</td>
+<td><ul class="alt">
+<li><b>ELPA</b> <b class="model">FH-P20H</b>（千石・330円、管理コード<b>EEHD-5NV8</b>）：20mm用パネル取付型、取付穴径<b>φ13.1</b>。筐体にφ13.1の穴を開ける必要がある代わり、外からヒューズ交換できる。地下1階取扱い・棚在庫数量は未確認。</li>
+<li><b>ELPA</b> <b class="model">FH-T20H</b>（千石・385円、管理コード<b>EEHD-5NVB</b>）：20mm用中継型（インライン型）、定格250V・ヒューズ定格7A以下。配線の途中に挟む形で、固定場所が無くても使える。地下1階取扱い・棚在庫数量は未確認。</li>
+</ul><div class="ng"><b>買わない：</b>30mm用ホルダー（<b class="model">FH-K30H</b>等）。約20mmのヒューズが保持できない。型番末尾の「<b>20</b>」を必ず確認する。</div></td></tr>
+
+<tr data-id="precision-driver"><td><label class="buy"><input type="checkbox"><span><span class="product">【条件付き】<b>Libra</b> <b class="model">LBR-TLDR24</b> 精密ドライバー24in1 ×1</span>
+<!-- 画像出典: 千石電商公式商品ページ EEHD-68FE -->
+<img class="thumb" src="img/circuit/lbr-tldr24.jpg" alt="Libra LBR-TLDR24 精密ドライバーセット 公式商品画像" loading="lazy"><span class="src">画像：千石電商公式</span>
+<div class="meta"><b>家に精密マイナスドライバーが無ければ買う。あれば不要。</b><br>24種類ビット／磁力付きハンドル／600円<br>公式画像3枚目のビット詳細で<b>マイナス SL1.5・SL2.0・SL3.0・SL4.0</b>入りを確認済み<br>秋葉原本店1階／在庫拠点：秋葉原／管理コード：<b>EEHD-68FE</b><br><span class="status confirmed">公式取扱い・価格・1階・マイナスビット確認</span> <span class="status unconfirmed">店頭棚在庫数量は未確認</span><br><a href="https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=EEHD-68FE" target="_blank" rel="noopener">千石公式ページ</a></div><div class="caution">買う前にパッケージのビット一覧でマイナス（SL）入りをもう一度確認する。多回転半固定の調整溝には細いマイナスが要る。</div></span></label></td>
+<td>多回転半固定抵抗の微調整（音程・ゼロ点・除算器など）。通常サイズのドライバーでは溝に入らない・回しすぎる。</td>
+<td><ul class="alt">
+<li><b>ENGINEER</b> <b class="model">DM-60</b>（マルツ・税込1,060円）：プラスマイナス6本組、マイナスは-1.8／-2.4／-3.0mm。<span class="status online">オンライン即納4セット表示（2026/11/13時点の古い表示）</span>現在の在庫・秋葉原営業所の棚在庫は未確認。</li>
+<li><b>ENGINEER</b> <b class="model">DM-30</b>（マルツ・税込972円）：マイナス専用6本組（-1.0〜-3.5mm）。<span class="status online">オンライン即納5セット・秋葉原営業所2セット表示（2026/12/21 03:44現在の表示）</span>現在の棚在庫の保証はなし。</li>
+<li><b>VESSEL</b> <b class="model">TD-55</b>（マルツ・税込1,813円）：マイナス6本組（0.9〜3.5mm）。<span class="status online">取り寄せ先在庫6セット表示（2026/12/15 9:00現在）・納期3営業日程度・秋葉原営業所2セット表示</span>いずれも確認時点の表示で、現在の棚在庫の保証はなし。</li>
+</ul><div class="ng"><b>買わない：</b>通常サイズのドライバーだけ（精密溝に入らない）、ビットの付いていない電動ドライバー本体だけ、プラス専用セット（<b class="model">DM-20</b>等）。</div></td></tr>
 </tbody>
 </table>
 </section>
@@ -127,9 +159,9 @@ b.model{font-weight:800;background:#fff59d;padding:0 3px;border-radius:3px}
 <thead><tr><th>各商品</th><th>役割</th><th>代替品（公式取扱い確認済みのみ）</th></tr></thead>
 <tbody>
 <tr data-id="wfr3"><td><label class="buy"><input type="checkbox"><span><span class="product"><b>WAGO</b> <b class="model">WFR-3</b> ×6</span>
-<!-- 画像出典: マルツ公式商品ページ https://www.marutsu.co.jp/pc/i/2788515/ の公式画像URLを直接参照。ダウンロード時はマルツのアクセス確認画面が返り保存できなかったため、オフラインキャッシュ対象外 -->
-<img class="thumb" src="https://www.marutsu.co.jp/contents/shop/marutsu/img/goods/020/2788515/2788515_2.jpg" alt="WAGO WFR-3 公式商品画像（マルツ公式URL直接参照）" loading="lazy"><span class="src">画像：マルツ公式URL直接参照（保存不可のためオフラインでは表示されない場合あり）</span>
-<div class="meta">3本接続／<b>PSE適合20A/300V</b>／単価税込91円／小計546円<br>マルツコード：<b>M2788-515</b>／むき出し長さ10〜12mm<br><span class="status confirmed">公式取扱い・価格確認</span> <span class="status online">オンライン即納191個／秋葉原営業所在庫5個（12/30 04:12確認）</span> <span class="status unconfirmed">店頭棚に置いてある保証はなし</span><br><a href="https://www.marutsu.co.jp/pc/i/2788515/" target="_blank" rel="noopener">マルツ公式ページ</a></div><div class="caution">3つの穴は内部で全部つながっている。1個には＋だけ、または−だけを入れる。＋と−を同じ<b class="model">WFR-3</b>へ入れると短絡する。透明ハウジング＋オレンジレバーが目印。</div></span></label></td>
+<!-- 画像出典: モノタロウ公式商品ページ（注文コード55547056、WFR-3 1箱50個入）の商品画像をローカル保存。マルツ公式画像はアクセス確認画面（403）が返り保存できなかったため、公式取扱い店の同一型番画像を使用 -->
+<img class="thumb" src="img/circuit/wfr-3.jpg" alt="WAGO WFR-3 公式取扱い店の商品画像（50個入箱）" loading="lazy"><span class="src">画像：モノタロウ公式（<b class="model">WFR-3</b> 50個入箱の写真。買うのはマルツの単品×6。本体は透明ハウジング＋オレンジレバー3個）</span>
+<div class="meta">3本接続／<b>PSE適合20A/300V</b>／単価税込91円／小計546円<br>マルツコード：<b>M2788-515</b>／むき出し長さ10〜12mm<br><span class="status confirmed">公式取扱い・価格確認</span> <span class="status online">オンライン即納191個／秋葉原営業所在庫5個（12/30 04:12確認）</span> <span class="status unconfirmed">店頭棚に置いてある保証はなし</span><br><a href="https://www.marutsu.co.jp/pc/i/2788515/" target="_blank" rel="noopener">マルツ公式ページ</a></div><div class="ng"><b>⚠ 短絡警告：＋と−を同じ<b class="model">WFR-3</b>に入れると短絡します。</b>3つの穴は内部で全部つながっているので、1個には＋だけ、または−だけを入れてください。</div><div class="caution">透明ハウジング＋オレンジレバーが目印。数量×6の内訳：筐体内で使うのは2〜3個までで、残りは作業台での仮接続と予備（レバーを壊した・紛失したとき用）です。全部を筐体に詰め込む前提ではありません。</div></span></label></td>
 <td>電池や基板の配線を、はんだ付けせず着脱できるようにするコネクタ。</td>
 <td><ul class="alt">
 <li><b>WAGO</b> <b class="model">WFR-2</b>（マルツ・税込75円）：2穴版。2本接続で足りる配線だけに使え、3本分岐の場所では代替にならない。<span class="status online">秋葉原営業所在庫4個表示（12/20時点）</span>棚在庫の保証はなし。</li>
@@ -192,6 +224,7 @@ b.model{font-weight:800;background:#fff59d;padding:0 3px;border-radius:3px}
 <h2>作業時の重要注意</h2>
 <ul>
 <li><b>こて先:</b> <b class="model">PX-211</b>には<b class="model">PX-28RT</b>シリーズが対応。購入済み<b class="model">PX-28RT-3BC</b>も使えるが太めで、ICやユニバーサル基板の細かい作業には標準の<b>S2C</b>の方が向く。ただし今回は買い足し必須ではない。3BCで隣のランドまで温めすぎないよう注意。</li>
+<li><b>電源ヒューズ:</b> 1Aヒューズ（<b class="model">3661</b>）をホルダー（<b class="model">FH-K20H</b>）に入れ、電池の＋線へ直列に入れる。切れたら原因（短絡・配線ミス）を直してから予備と交換する。太いヒューズへの交換や、ヒューズを飛ばした直結はしない。</li>
 <li><b>電源:</b> 単三4本直列をDC-DCへ接続しない。<b class="model">LM386</b>へ±12Vの両端24Vをかけない。電池を入れる前に、＋／−と電圧をテスターで確認する。</li>
 <li><b>IC:</b> 向きを間違えると壊れることがある。切り欠き・丸印と回路図の1番ピンを合わせる。通電中には抜き差ししない。</li>
 <li><b>静電気:</b> ICを触る前に金属部分へ触れて体の静電気を逃がす。部品を衣類やプラスチックの上でこすらない。</li>
@@ -203,7 +236,7 @@ b.model{font-weight:800;background:#fff59d;padding:0 3px;border-radius:3px}
 <section class="card ok">
 <h2>今日買わなくてよいもの</h2>
 <p>MDF、ネジ、L金具、スペーサー、結束用品などの筐体・固定用品は後日でよいです。回路の実寸が分かってから買う方が無駄がありません。</p>
-<p class="small">在庫表示の扱い: マルツの「即納在庫数」「秋葉原営業所在庫」はオンライン／営業所の在庫で、秋葉原本店の棚に必ず置いてあるという意味ではありません。千石の「在庫拠点」「取扱フロア」も棚在庫数量の保証ではありません。ヨドバシの「在庫あり」「店舗受け取り可能」も池袋店頭の棚在庫の保証ではありません。商品画像は各公式ページのもので、出典は画像下とHTMLコメントに残しています（<b class="model">WFR-3</b>のみマルツのアクセス確認で保存できず公式URL直接参照）。</p>
+<p class="small">在庫表示の扱い: マルツの「即納在庫数」「秋葉原営業所在庫」はオンライン／営業所の在庫で、秋葉原本店の棚に必ず置いてあるという意味ではありません。千石の「在庫拠点」「取扱フロア」も棚在庫数量の保証ではありません。ヨドバシの「在庫あり」「店舗受け取り可能」も池袋店頭の棚在庫の保証ではありません。商品画像は各公式ページのもので、出典は画像下とHTMLコメントに残しています（<b class="model">WFR-3</b>のみマルツ公式画像がアクセス確認画面で保存できなかったため、公式取扱い店モノタロウの同一型番（50個入箱）画像をローカル保存し、オフラインでも表示されます）。</p>
 <a class="navbtn" href="index.html">← 既存リスト（12/29 秋月ほか全109項目）へ戻る<small>タップで移動。購入チェックはこのページ側に保存されます</small></a>
 </section>
 </main>
