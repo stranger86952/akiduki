@@ -59,7 +59,7 @@ b.model{font-weight:800;background:#fff59d;padding:0 3px;border-radius:3px}
 <li><b>1µF無極性 ×3</b>（25V以上、うちライン出力用は50V推奨、音量用は16V以上可）。別に1µF×1（電解可、25V以上）。</li>
 <li><b>積層セラミック 100nF・25V以上 ×9</b>、<b>10nF ×4</b>（うち1個はフィルム推奨）、<b>4.7nF ×1</b>、<b>47nF ×1</b>。</li>
 <li><b>ICソケット DIP-14 ×4、DIP-8 ×1</b>、<b>ダイオード 1N4148 ×4</b>、<b>赤色LED ×1</b>。</li>
-<li><b>スピーカー φ50・8Ω・0.5W ×1</b>、<b>可変抵抗 10kΩ Aカーブ ×1</b>、<b>100kΩ Bカーブ ×1</b>、<b>ツマミ ×2</b>（軸径に合うもの）。</li>
+<li><b>スピーカー φ50・8Ω・0.5W ×1</b>（フランジ外径・奥行き・取付穴を測る）、<b>可変抵抗 10kΩ Aカーブ ×1</b>、<b>100kΩ Bカーブ ×1</b>（ブッシング長・軸径・軸長を測る）、<b>ツマミ ×2</b>（軸径に合うもの、直径28mm以下推奨）。12/30監査2で実寸確認を追加。</li>
 <li><b>単三アルカリ ×6</b>（使用3＋予備3、同一ロット推奨）。</li>
 </ul>
 <p class="small">ヒューズは電源投入のたびに切れる場合、速断型ではなくタイムラグ型1A（代替欄の日本製線 <b class="model">FSL 250V 1A(EM)</b>）へ替えてください。太いヒューズへの交換はしないでください。</p>
@@ -98,8 +98,8 @@ b.model{font-weight:800;background:#fff59d;padding:0 3px;border-radius:3px}
 <td>赤外線LED列とフォトトランジスタ列をはんだ付けする長い基板。</td>
 <td><ul class="alt">
 <li><b class="model">UB-THN01</b>同一品（マルツ・税込1,648円）：<span class="status online">オンライン即納21枚表示</span>秋葉原営業所の棚在庫は未確認。千石で買えなければマルツで聞く。</li>
-<li><b class="model">7062</b>（千石・998円）：両面ガラスエポキシ100×220mm。長さは足りるが本命より厚く硬いので、ハサミ切断はできない前提。<b>2.54mmピッチ</b>か現物で確認。棚在庫数量は未確認。</li>
-<li><b class="model">7063</b>（千石・998円）：両面ガラスエポキシ120×180mm。本命190mmより10mm短いので、センサ列が180mmに収まる場合のみ。棚在庫数量は未確認。</li>
+<li><b class="model">7062</b>（千石・998円）：両面ガラスエポキシ100×220mm。長さは足りるが本命より厚く硬いので、ハサミ切断はできない前提。そのまま置き換えられる代替ではなく、帯の切り分け・継ぎ・切断方法の組み直しが要る（監査2）。<b>2.54mmピッチ</b>か現物で確認。棚在庫数量は未確認。</li>
+<li><b class="model">7063</b>（千石・998円）：両面ガラスエポキシ120×180mm。本命190mmより10mm短い。そのまま置き換えられる代替ではなく、帯の切り分け・継ぎ列数の組み直しが要る（監査2）。棚在庫数量は未確認。</li>
 </ul><div class="ng"><b>買わない：</b><b>2.54mmピッチでない基板</b>、<b class="model">UP-201</b>（115×160mm）等の長さ不足でセンサ列が収まらない基板。短い基板を継ぐ場合は位置ずれに注意。</div></td></tr>
 
 <tr data-id="mb102"><td><label class="buy"><input type="checkbox"><span><span class="product"><b class="model">MB-102</b> ブレッドボード ×3</span>
@@ -127,7 +127,7 @@ b.model{font-weight:800;background:#fff59d;padding:0 3px;border-radius:3px}
 <tr data-id="power-switch"><td><label class="buy"><input type="checkbox"><span><span class="product"><b>Nidec</b> <b class="model">8A2011-Z</b> 電源スイッチ ×1</span>
 <!-- 画像出典: 千石電商公式商品ページ EEHD-6SHP -->
 <img class="thumb" src="img/circuit/8a2011-z.jpg" alt="Nidec 8A2011-Z 公式商品画像" loading="lazy"><span class="src">画像：千石電商公式</span>
-<div class="meta">2極双投トグルスイッチ／<b>ON-ON</b>／はんだ端子／640円<br>定格：AC125V 6A、AC250V 3A、<b>DC30V 4A</b><br>秋葉原本店2階／在庫拠点：秋葉原・大阪／管理コード：<b>EEHD-6SHP</b><br><span class="status confirmed">公式取扱い・価格・定格確認済み</span> <span class="status unconfirmed">店頭棚在庫数量は未確認</span><br><a href="https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=EEHD-6SHP" target="_blank" rel="noopener">千石公式ページ</a></div><div class="caution">モーメンタリ（押している間だけON）は買わない。<b>ON-ON</b>または<b>ON-OFF</b>で、DC定格を確認する。電池ボックス側スイッチはONに固定し、このスイッチで入切する。端子6個のうち使う端子をテスターの導通で確認し、未使用端子は他配線へ触れないよう絶縁する。パネル穴径と本体奥行きは現物で確認する。</div></span></label></td>
+<div class="meta">2極双投トグルスイッチ／<b>ON-ON</b>／はんだ端子／640円<br>定格：AC125V 6A、AC250V 3A、<b>DC30V 4A</b><br>秋葉原本店2階／在庫拠点：秋葉原・大阪／管理コード：<b>EEHD-6SHP</b><br><span class="status confirmed">公式取扱い・価格・定格確認済み</span> <span class="status unconfirmed">店頭棚在庫数量は未確認</span><br><a href="https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=EEHD-6SHP" target="_blank" rel="noopener">千石公式ページ</a></div><div class="caution">モーメンタリ（押している間だけON）は買わない。<b>ON-ON</b>または<b>ON-OFF</b>で、DC定格を確認する。電池ボックス側スイッチはONに固定し、このスイッチで入切する。端子6個のうち使う端子をテスターの導通で確認し、未使用端子は他配線へ触れないよう絶縁する。パネル穴径（φ6.5級）と本体奥行き、ブッシング長が6mm上面板＋ナットに足りるかを現物で確認する（監査2）。</div></span></label></td>
 <td>電池ボックスのプラス線へ直列に入れ、電源を一括入切する。2極なので電池2系統でも1操作で切れ、1系統化した場合は1極だけ使える。</td>
 <td><ul class="alt">
 <li><b>NKK</b> <b class="model">M-N22S1ES</b>（千石・930円）：2極双投、<b>ON-ON</b>、はんだ端子、<b>DC30V 4A</b>、取付穴φ6.5。棚在庫数量は未確認。<a href="https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=EEHD-68GM" target="_blank" rel="noopener">千石公式ページ</a></li>
@@ -176,8 +176,8 @@ b.model{font-weight:800;background:#fff59d;padding:0 3px;border-radius:3px}
 <tr data-id="wfr3"><td><label class="buy"><input type="checkbox"><span><span class="product"><b>WAGO</b> <b class="model">WFR-3</b> ×6</span>
 <!-- 画像出典: モノタロウ公式商品ページ（注文コード55547056、WFR-3 1箱50個入）の商品画像をローカル保存。マルツ公式画像はアクセス確認画面（403）が返り保存できなかったため、公式取扱い店の同一型番画像を使用 -->
 <img class="thumb" src="img/circuit/wfr-3.jpg" alt="WAGO WFR-3 公式取扱い店の商品画像（50個入箱）" loading="lazy"><span class="src">画像：モノタロウ公式（<b class="model">WFR-3</b> 50個入箱の写真。買うのはマルツの単品×6。本体は透明ハウジング＋オレンジレバー3個）</span>
-<div class="meta">3本接続／<b>PSE適合20A/300V</b>／単価税込91円／小計546円<br>マルツコード：<b>M2788-515</b>／むき出し長さ10〜12mm<br><span class="status confirmed">公式取扱い・価格確認</span> <span class="status online">オンライン即納191個／秋葉原営業所在庫5個（12/30 04:12確認）</span> <span class="status unconfirmed">店頭棚に置いてある保証はなし</span><br><a href="https://www.marutsu.co.jp/pc/i/2788515/" target="_blank" rel="noopener">マルツ公式ページ</a></div><div class="ng"><b>⚠ 短絡警告：＋と−を同じ<b class="model">WFR-3</b>に入れると短絡します。</b>3つの穴は内部で全部つながっているので、1個には＋だけ、または−だけを入れてください。</div><div class="caution">透明ハウジング＋オレンジレバーが目印。数量×6の内訳：筐体内で使うのは2〜3個までで、残りは作業台での仮接続と予備（レバーを壊した・紛失したとき用）です。全部を筐体に詰め込む前提ではありません。</div></span></label></td>
-<td>電池や基板の配線を、はんだ付けせず着脱できるようにするコネクタ。</td>
+<div class="meta">3本接続／<b>PSE適合20A/300V</b>／単価税込91円／小計546円<br>マルツコード：<b>M2788-515</b>／むき出し長さ10〜12mm<br><span class="status confirmed">公式取扱い・価格確認</span> <span class="status online">オンライン即納191個／秋葉原営業所在庫5個（12/30 04:12確認）</span> <span class="status unconfirmed">店頭棚に置いてある保証はなし</span><br><a href="https://www.marutsu.co.jp/pc/i/2788515/" target="_blank" rel="noopener">マルツ公式ページ</a></div><div class="ng"><b>⚠ 短絡警告：＋と−を同じ<b class="model">WFR-3</b>に入れると短絡します。</b>3つの穴は内部で全部つながっているので、1個には＋だけ、または−だけを入れてください。</div><div class="caution">透明ハウジング＋オレンジレバーが目印。数量×6の内訳：作業台での仮接続2個と予備4個です。筐体内の電源スターには使いません（3本接続では分配本数が足りず、本体とレバーの操作空間も場所を取るため、主回路基板上のバスへはんだ付けします。監査2）。</div></span></label></td>
+<td>作業台での仮接続用コネクタ。完成品の筐体内配線ははんだ付けで固定します（監査2）。</td>
 <td><ul class="alt">
 <li><b>WAGO</b> <b class="model">WFR-2</b>（マルツ・税込75円）：2穴版。2本接続で足りる配線だけに使え、3本分岐の場所では代替にならない。<span class="status online">秋葉原営業所在庫4個表示（12/20時点）</span>棚在庫の保証はなし。</li>
 <li><b>WAGO</b> <b class="model">WFR-5</b>（マルツ・税込151円）：5穴版。余った穴は空けてよいが、＋と−を同じコネクタに入れない条件は同じ。<span class="status online">オンライン取扱い確認・出荷はお問合せ表示</span>営業所在庫は未確認。</li>
@@ -187,7 +187,7 @@ b.model{font-weight:800;background:#fff59d;padding:0 3px;border-radius:3px}
 <tr data-id="jack"><td><label class="buy"><input type="checkbox"><span><span class="product"><b class="model">MJ-074N</b> ステレオジャック ×1</span>
 <!-- 画像出典: 千石電商公式商品ページ 6AAY-8MM6（同一型番の公式画像） -->
 <img class="thumb" src="img/circuit/mj-074n.jpg" alt="MJ-074N 公式商品画像" loading="lazy"><span class="src">画像：千石電商公式（同一型番）</span>
-<div class="meta"><b>マル信無線電機</b>／3.5mm／ステレオ3極／パネル取付型／非絶縁タイプ／税込198円<br>マルツコード：<b>M9978-</b><br><span class="status confirmed">公式取扱い・価格確認／ライン出力用・購入確定</span> <span class="status online">オンライン即納1,902個／秋葉原営業所在庫7個（12/30 04:12確認）</span> <span class="status unconfirmed">店頭棚に置いてある保証はなし</span><br><a href="https://www.marutsu.co.jp/pc/i/9978/" target="_blank" rel="noopener">マルツ公式ページ</a></div><div class="caution">3.5mm、ステレオ3極、パネル取付型。モノラルや基板取付専用品と間違えない。取付穴径は現物で確認する。</div></span></label></td>
+<div class="meta"><b>マル信無線電機</b>／3.5mm／ステレオ3極／パネル取付型／非絶縁タイプ／税込198円<br>マルツコード：<b>M9978-</b><br><span class="status confirmed">公式取扱い・価格確認／ライン出力用・購入確定</span> <span class="status online">オンライン即納1,902個／秋葉原営業所在庫7個（12/30 04:12確認）</span> <span class="status unconfirmed">店頭棚に置いてある保証はなし</span><br><a href="https://www.marutsu.co.jp/pc/i/9978/" target="_blank" rel="noopener">マルツ公式ページ</a></div><div class="caution">3.5mm、ステレオ3極、パネル取付型。モノラルや基板取付専用品と間違えない。取付穴径とネジ部長は現物で確認する。パネル厚2mm級のため6mm板へ直接付けず、座ぐりか薄板インサートが要る前提（監査2）。</div></span></label></td>
 <td>PCや外部スピーカーへ音を送るライン出力。購入確定。</td>
 <td><ul class="alt">
 <li><b>マル信無線電機</b> <b class="model">MJ-073H</b>（マルツ・税込198円）：3.5mmステレオ・パネル取付の<b>絶縁型</b>。スリーブ端子がパネルに接続されないのでGNDループ対策になるが、配線は端子へ直接つなぐ前提。取付径は現物確認。<span class="status online">オンライン即納1,155個表示</span>営業所棚在庫は未確認。</li>
