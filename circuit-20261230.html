@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#111111">
+<title>12/30 回路完成用 買い物リスト</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#f4f4f4;color:#111;line-height:1.55}
+header{background:#111;color:#fff;padding:14px}h1{font-size:20px;margin:0 0 6px}.sub{font-size:13px;opacity:.9}
+main{max-width:900px;margin:auto;padding:10px}.card{background:#fff;border-radius:12px;padding:12px;margin:10px 0;box-shadow:0 1px 3px #0002}
+.warn{background:#fff3cd;border-left:5px solid #f0ad00}.danger{background:#fdecea;border-left:5px solid #d32f2f}.ok{background:#e8f5e9;border-left:5px solid #43a047}
+h2{font-size:18px;margin:4px 0 10px}h3{font-size:16px;margin:14px 0 6px}p,li{font-size:14px}ul{padding-left:1.3em;margin:6px 0}
+table{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff}th,td{border:1px solid #ddd;padding:8px;vertical-align:top;font-size:13.5px;word-break:break-word}
+th{background:#222;color:#fff;text-align:left}th:nth-child(1),td:nth-child(1){width:36%}th:nth-child(2),td:nth-child(2){width:29%}th:nth-child(3),td:nth-child(3){width:35%}
+.product{font-weight:700;font-size:15px}.meta{color:#444;font-size:12.5px;margin-top:3px}.caution{color:#8a4b00;background:#fff8e1;border-radius:6px;padding:5px 7px;margin-top:6px}
+.status{display:inline-block;border-radius:999px;padding:1px 7px;font-size:11.5px;font-weight:700}.unconfirmed{background:#fff3cd;color:#7a5200}.confirmed{background:#e8f5e9;color:#256b2d}.optional{background:#e3f2fd;color:#155a8a}
+label.buy{display:flex;gap:7px;align-items:flex-start;cursor:pointer}input[type=checkbox]{width:22px;height:22px;flex:0 0 auto;margin:1px 0 0}
+tr.done td{background:#eef7ee}tr.done .product{text-decoration:line-through;color:#555}
+a{color:#0b57d0}.back{display:inline-block;background:#fff;color:#111;text-decoration:none;border-radius:999px;padding:7px 12px;font-weight:700;margin-top:10px}
+#progress{position:sticky;top:0;z-index:5;background:#111;color:#fff;padding:9px 14px;font-weight:700}.small{font-size:12.5px;color:#555}
+@media(max-width:560px){main{padding:6px}.card{padding:9px}th,td{padding:6px;font-size:12.5px}.product{font-size:13.5px}input[type=checkbox]{width:20px;height:20px}}
+</style>
+</head>
+<body>
+<header>
+<h1>12/30 回路完成用 買い物リスト</h1>
+<div class="sub">目標は回路完成だけ。筐体素材・固定用品は後日。発表は2027-01-18へずらす前提。</div>
+<a class="back" href="index.html">← 既存リストへ戻る</a>
+</header>
+<div id="progress">購入チェック 0 / 10</div>
+<main>
+<section class="card warn">
+<h2>最初に読む注意</h2>
+<ul>
+<li><b>「公式取扱い確認」と「店頭在庫あり」は別です。</b>このページの価格は公式表示ですが、棚に残っている保証はありません。</li>
+<li>ICは<b>DIP形状</b>を買ってください。表面実装品（SMD、SOP、SOICなど）はブレッドボードへ直接挿せません。</li>
+<li>型番が似ていても別物です。特に<b>74HC4066はTC4066BP/CD4066Bの安易な代替にしない</b>でください。使える電源電圧の条件が違います。</li>
+<li>買う前に、袋の型番・ピン数・形状をこのページと照合してください。分からなければ店員に型番を見せて確認するのが安全です。</li>
+<li>合計は既知価格で約<b>10,797円</b>です。ライン出力ジャックを買わない場合は約10,599円。TC4066BPの価格は旧参考値なので変動します。</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>千石電商</h2>
+<table>
+<thead><tr><th>各商品</th><th>役割</th><th>代替品</th></tr></thead>
+<tbody>
+<tr data-id="tl074"><td><label class="buy"><input type="checkbox"><span><span class="product">TL074CN ×4</span><div class="meta">単価140円／小計560円<br><span class="status confirmed">公式取扱い確認</span> <span class="status unconfirmed">店頭在庫未確認</span></div><div class="caution">DIP14。SMD版を買わない。ICの切り欠き・丸印が1番ピンの目印。</div></span></label></td><td>センサー信号の増幅、重心計算、発振回路などに使う4回路オペアンプ。</td><td>TL074ACNなどTL074系DIP14。LM324は一部回路の代替候補だが、完全互換として扱わない。</td></tr>
+<tr data-id="tc4066"><td><label class="buy"><input type="checkbox"><span><span class="product">TC4066BP ×3</span><div class="meta">参考単価63円／小計189円<br><span class="status unconfirmed">取扱い・店頭在庫とも要再確認</span></div><div class="caution">DIP14。電源電圧の上限を守る。±12Vの両端24Vをそのままかけない。</div></span></label></td><td>信号を電気的に接続・切断するアナログスイッチ。発振器のリセットやミュートに使う。</td><td>CD4066B系DIP。74HC4066は電圧条件が違うため買わない。無ければ無理に別ICを買わず、型番を記録して相談。</td></tr>
+<tr data-id="ubthn01"><td><label class="buy"><input type="checkbox"><span><span class="product">UB-THN01 ×1</span><div class="meta">95×190×0.4mm／1,600円<br><span class="status confirmed">公式取扱い確認</span> <span class="status unconfirmed">店頭在庫未確認</span></div><div class="caution">とても薄く、曲げると割れやすい。持ち帰るときも平らに。切断位置を決める前に切らない。</div></span></label></td><td>赤外線LED列とフォトトランジスタ列をはんだ付けする長い基板。</td><td>マルツで同等以上の長さ・穴ピッチ2.54mmの基板を確認。短い基板を継ぐ場合は位置ずれに注意。</td></tr>
+<tr data-id="mb102"><td><label class="buy"><input type="checkbox"><span><span class="product">MB-102 ブレッドボード ×3</span><div class="meta">165×55mm／単価750円／小計2,250円<br><span class="status confirmed">公式取扱い確認</span> <span class="status unconfirmed">店頭在庫未確認</span></div><div class="caution">830穴級。電源レールが途中で分かれている製品もあるため、使う前に導通を確認する。</div></span></label></td><td>主回路をはんだ付けせず試作・調整する場所。</td><td>マルツEIC16041（165×100mm、2,165円）など。ただし価格と店頭在庫は要確認。</td></tr>
+<tr data-id="tweezers"><td><label class="buy"><input type="checkbox"><span><span class="product">goot TS-10 精密ピンセット ×1</span><div class="meta">520円／千石公式掲載確認<br><span class="status unconfirmed">店頭在庫未確認</span></div><div class="caution">先が細く、左右の先端がずれていないもの。極端に高価な医療・微細作業用は不要。</div></span></label></td><td>小さい部品をつまむ、脚を支える、はんだ付け中の位置調整。</td><td>goot TS-11／TS-12／TS-14など同価格帯の精密ピンセット。先端が太い工作用は避ける。</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="card">
+<h2>マルツ</h2>
+<table>
+<thead><tr><th>各商品</th><th>役割</th><th>代替品</th></tr></thead>
+<tbody>
+<tr data-id="wfr3"><td><label class="buy"><input type="checkbox"><span><span class="product">WAGO WFR-3 ×6</span><div class="meta">単価91円／小計546円<br><span class="status confirmed">公式取扱い確認</span> <span class="status unconfirmed">店頭棚在庫未確認</span></div><div class="caution">3つの穴は内部で全部つながっている。1個には＋だけ、または−だけを入れる。＋と−を同じWFR-3へ入れると短絡する。</div></span></label></td><td>電池や基板の配線を、はんだ付けせず着脱できるようにするコネクタ。</td><td>直接はんだ付けして余長を残す。着脱性は落ちるが回路は成立する。</td></tr>
+<tr data-id="jack"><td><label class="buy"><input type="checkbox"><span><span class="product">MJ-074N ステレオジャック ×1</span><div class="meta">198円<br><span class="status optional">ライン出力用・任意</span> <span class="status unconfirmed">店頭在庫未確認</span></div><div class="caution">3.5mm、ステレオ3極、パネル取付型。モノラルや基板取付専用品と間違えない。</div></span></label></td><td>PCや外部スピーカーへ音を送るライン出力。内蔵スピーカーだけなら不要。</td><td>同条件のパネル取付ステレオジャック。無ければ後日でよい。</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="card">
+<h2>ヨドバシ池袋</h2>
+<table>
+<thead><tr><th>各商品</th><th>役割</th><th>代替品</th></tr></thead>
+<tbody>
+<tr data-id="tester"><td><label class="buy"><input type="checkbox"><span><span class="product">A&amp;D AD-5503 テスター ×1</span><div class="meta">4,140円<br><span class="status confirmed">公式取扱い確認</span> <span class="status unconfirmed">池袋店頭在庫未確認</span></div><div class="caution">電圧・抵抗・導通・周波数を測れるもの。通電前に電圧と短絡を確認するために必須。</div></span></label></td><td>電源電圧、配線ミス、抵抗値、発振周波数の確認。</td><td>マルツLDM-81D（4,002円）または千石CDM-45（4,725円）。CDM-45は周波数測定なし。</td></tr>
+<tr data-id="solder"><td><label class="buy"><input type="checkbox"><span><span class="product">goot SD-82 はんだ ×1</span><div class="meta">鉛入り、φ0.8mm、約4.1m／580円<br><span class="status confirmed">公式取扱い確認</span> <span class="status unconfirmed">池袋店頭在庫未確認</span></div><div class="caution">鉛入りなので作業後は手を洗う。煙を吸わないよう換気する。鉛フリーは初心者には溶かしにくい場合がある。</div></span></label></td><td>LED列・センサー列などを基板へ接合する。</td><td>鉛入りφ0.8〜1.0mmのはんだ。太すぎるもの、配管用、ヤニなしは避ける。</td></tr>
+<tr data-id="braid"><td><label class="buy"><input type="checkbox"><span><span class="product">goot CP-2015 はんだ吸取線 ×1</span><div class="meta">幅2.0mm、長さ1.5m／214円<br><span class="status confirmed">公式取扱い確認</span> <span class="status unconfirmed">池袋店頭在庫未確認</span></div><div class="caution">フラックス入りの電子工作用。失敗したはんだを吸い取る修正用品。</div></span></label></td><td>付けすぎたはんだや短絡の修正。</td><td>同等幅のフラックス入り吸取線。無くても製作はできるが修正が難しくなる。</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="card danger">
+<h2>作業時の重要注意</h2>
+<ul>
+<li><b>こて先:</b> PX-211にはPX-28RTシリーズが対応。購入済みPX-28RT-3BCも使えるが太めで、ICやユニバーサル基板の細かい作業には標準のS2Cの方が向く。ただし今回は買い足し必須ではない。3BCで隣のランドまで温めすぎないよう注意。</li>
+<li><b>電源:</b> 単三4本直列をDC-DCへ接続しない。LM386へ±12Vの両端24Vをかけない。電池を入れる前に、＋／−と電圧をテスターで確認する。</li>
+<li><b>IC:</b> 向きを間違えると壊れることがある。切り欠き・丸印と回路図の1番ピンを合わせる。通電中には抜き差ししない。</li>
+<li><b>静電気:</b> ICを触る前に金属部分へ触れて体の静電気を逃がす。部品を衣類やプラスチックの上でこすらない。</li>
+<li><b>はんだ付け:</b> こて先は高温。置き場所を決め、コードを引っかけない。煙は換気し、鉛入りはんだ使用後は手を洗う。</li>
+<li><b>センサーバー:</b> LEDとフォトトランジスタには向きがある。全部はんだ付けする前に、1組だけ試して極性と受光を確認する。</li>
+</ul>
+</section>
+
+<section class="card ok">
+<h2>今日買わなくてよいもの</h2>
+<p>MDF、ネジ、L金具、スペーサー、結束用品などの筐体・固定用品は後日でよいです。回路の実寸が分かってから買う方が無駄がありません。</p>
+<p class="small">在庫表示の扱い: マルツの営業所在庫やオンライン即納は、秋葉原本店の棚に必ずあるという意味ではありません。千石・ヨドバシも店頭在庫未確認です。</p>
+</section>
+</main>
+<script>
+const KEY='akiduki-circuit-20261230';
+let state={};try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const rows=[...document.querySelectorAll('tr[data-id]')];
+function render(){
+ let done=0;
+ rows.forEach(row=>{
+  const id=row.dataset.id, box=row.querySelector('input[type=checkbox]');
+  box.checked=!!state[id]; row.classList.toggle('done',box.checked); if(box.checked)done++;
+ });
+ document.getElementById('progress').textContent=`購入チェック ${done} / ${rows.length}`;
+}
+rows.forEach(row=>{
+ const id=row.dataset.id, box=row.querySelector('input[type=checkbox]');
+ box.addEventListener('change',()=>{state[id]=box.checked;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}render();});
+});
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
