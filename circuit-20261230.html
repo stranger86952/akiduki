@@ -13,46 +13,110 @@ main{max-width:900px;margin:auto;padding:10px}.card{background:#fff;border-radiu
 .warn{background:#fff3cd;border-left:5px solid #f0ad00}.danger{background:#fdecea;border-left:5px solid #d32f2f}.ok{background:#e8f5e9;border-left:5px solid #43a047}
 h2{font-size:18px;margin:4px 0 10px}h3{font-size:16px;margin:14px 0 6px}p,li{font-size:14px}ul{padding-left:1.3em;margin:6px 0}
 table{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff}th,td{border:1px solid #ddd;padding:8px;vertical-align:top;font-size:13.5px;word-break:break-word}
-th{background:#222;color:#fff;text-align:left}th:nth-child(1),td:nth-child(1){width:36%}th:nth-child(2),td:nth-child(2){width:29%}th:nth-child(3),td:nth-child(3){width:35%}
-.product{font-weight:700;font-size:15px}.meta{color:#444;font-size:12.5px;margin-top:3px}.caution{color:#8a4b00;background:#fff8e1;border-radius:6px;padding:5px 7px;margin-top:6px}
-.status{display:inline-block;border-radius:999px;padding:1px 7px;font-size:11.5px;font-weight:700}.unconfirmed{background:#fff3cd;color:#7a5200}.confirmed{background:#e8f5e9;color:#256b2d}.optional{background:#e3f2fd;color:#155a8a}
+th{background:#222;color:#fff;text-align:left}th:nth-child(1),td:nth-child(1){width:38%}th:nth-child(2),td:nth-child(2){width:25%}th:nth-child(3),td:nth-child(3){width:37%}
+.product{font-weight:800;font-size:15.5px}.meta{color:#333;font-size:12.5px;margin-top:3px}.caution{color:#8a4b00;background:#fff8e1;border-radius:6px;padding:5px 7px;margin-top:6px}
+.status{display:inline-block;border-radius:999px;padding:1px 7px;font-size:11.5px;font-weight:700;margin:1px 0}.unconfirmed{background:#fff3cd;color:#7a5200}.confirmed{background:#e8f5e9;color:#256b2d}.online{background:#e3f2fd;color:#155a8a}
 label.buy{display:flex;gap:7px;align-items:flex-start;cursor:pointer}input[type=checkbox]{width:22px;height:22px;flex:0 0 auto;margin:1px 0 0}
 tr.done td{background:#eef7ee}tr.done .product{text-decoration:line-through;color:#555}
-a{color:#0b57d0}.back{display:inline-block;background:#fff;color:#111;text-decoration:none;border-radius:999px;padding:7px 12px;font-weight:700;margin-top:10px}
+a{color:#0b57d0}
+.navbtn{display:block;background:#ffd54f;color:#111;text-decoration:none;border-radius:12px;padding:14px 16px;font-weight:800;font-size:16px;margin-top:12px;text-align:center;box-shadow:0 2px 6px #0006}
+.navbtn small{display:block;font-weight:600;font-size:12.5px;margin-top:2px}
 #progress{position:sticky;top:0;z-index:5;background:#111;color:#fff;padding:9px 14px;font-weight:700}.small{font-size:12.5px;color:#555}
-@media(max-width:560px){main{padding:6px}.card{padding:9px}th,td{padding:6px;font-size:12.5px}.product{font-size:13.5px}input[type=checkbox]{width:20px;height:20px}}
+.thumb{display:block;width:100%;max-width:180px;height:120px;object-fit:contain;background:#fff;border:1px solid #e0e0e0;border-radius:8px;margin:6px 0 2px}
+.src{font-size:10.5px;color:#777}
+.alt{margin:0;padding-left:1.15em}.alt li{margin:0 0 7px;font-size:13px}
+.ng{color:#b71c1c;background:#fdecea;border-radius:6px;padding:5px 7px;margin-top:6px;font-size:12.5px}
+b.model{font-weight:800;background:#fff59d;padding:0 3px;border-radius:3px}
+@media(max-width:560px){main{padding:6px}.card{padding:9px}th,td{padding:6px;font-size:12.5px}.product{font-size:13.5px}input[type=checkbox]{width:20px;height:20px}.thumb{height:90px}}
 </style>
 </head>
 <body>
 <header>
 <h1>12/30 回路完成用 買い物リスト</h1>
 <div class="sub">目標は回路完成だけ。筐体素材・固定用品は後日。発表は2027-01-18へずらす前提。</div>
-<a class="back" href="index.html">← 既存リストへ戻る</a>
+<a class="navbtn" href="index.html">← 既存リスト（12/29 秋月ほか全109項目）へ戻る<small>購入記録はそちらと別々に保存されます。タップで移動</small></a>
 </header>
 <div id="progress">購入チェック 0 / 11</div>
 <main>
 <section class="card warn">
 <h2>最初に読む注意</h2>
 <ul>
-<li><b>「公式取扱い確認」と「店頭在庫あり」は別です。</b>このページの価格は公式表示ですが、棚に残っている保証はありません。</li>
+<li><b>「公式取扱い確認」「オンライン／営業所在庫」「店頭の棚在庫」は全部別です。</b>このページの価格は公式表示ですが、棚に残っている保証はありません。在庫の種類は各商品に明記しました（確認時点：2026-12-30未明）。</li>
 <li>ICは<b>DIP形状</b>を買ってください。表面実装品（SMD、SOP、SOICなど）はブレッドボードへ直接挿せません。</li>
-<li>型番が似ていても別物です。特に<b>74HC4066はTC4066BP/CD4066Bの安易な代替にしない</b>でください。使える電源電圧の条件が違います。</li>
-<li>買う前に、袋の型番・ピン数・形状をこのページと照合してください。分からなければ店員に型番を見せて確認するのが安全です。</li>
-<li>合計は既知価格で約<b>11,437円</b>です。ライン出力ジャックを買わない場合は約11,239円。</li>
+<li>型番が似ていても別物です。特に<b class="model">74HC4066</b>は<b class="model">TC4066BP</b>／<b class="model">CD4066B</b>の安易な代替にしないでください。使える電源電圧の条件が違います。</li>
+<li>買う前に、袋の型番・ピン数・形状をこのページの写真と照合してください。分からなければ店員に型番を見せて確認するのが安全です。</li>
+<li>合計は既知価格で約<b>11,437円</b>です（<b class="model">MJ-074N</b>ライン出力ジャック込み・購入確定）。</li>
 </ul>
 </section>
 
 <section class="card">
 <h2>千石電商</h2>
 <table>
-<thead><tr><th>各商品</th><th>役割</th><th>代替品</th></tr></thead>
+<thead><tr><th>各商品</th><th>役割</th><th>代替品（公式取扱い確認済みのみ）</th></tr></thead>
 <tbody>
-<tr data-id="tl074"><td><label class="buy"><input type="checkbox"><span><span class="product">TL074CN ×4</span><div class="meta">単価140円／小計560円<br><span class="status confirmed">公式取扱い確認</span> <span class="status unconfirmed">店頭在庫未確認</span></div><div class="caution">DIP14。SMD版を買わない。ICの切り欠き・丸印が1番ピンの目印。</div></span></label></td><td>センサー信号の増幅、重心計算、発振回路などに使う4回路オペアンプ。</td><td>TL074ACNなどTL074系DIP14。LM324は一部回路の代替候補だが、完全互換として扱わない。</td></tr>
-<tr data-id="tc4066"><td><label class="buy"><input type="checkbox"><span><span class="product">TC4066BP ×3</span><div class="meta">単価63円／小計189円<br>東芝／DIP14P／Quad Bilateral Switch／動作供給電圧3〜18V<br>秋葉原本店 地下1階／在庫拠点：秋葉原／管理コード：5Z2W-3DJC<br><span class="status confirmed">公式取扱い・価格・地下1階・在庫拠点秋葉原確認済み</span> <span class="status unconfirmed">店頭棚在庫数量は未確認</span><br><a href="https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=5Z2W-3DJC" target="_blank" rel="noopener">千石公式ページ</a></div><div class="caution">DIP14。電源電圧の上限を守る。±12Vの両端24Vをそのままかけない。</div></span></label></td><td>信号を電気的に接続・切断するアナログスイッチ。発振器のリセットやミュートに使う。</td><td>CD4066B系DIP。74HC4066は電圧条件が違うため買わない。無ければ無理に別ICを買わず、型番を記録して相談。</td></tr>
-<tr data-id="ubthn01"><td><label class="buy"><input type="checkbox"><span><span class="product">UB-THN01 ×1</span><div class="meta">95×190×0.4mm／1,600円<br><span class="status confirmed">公式取扱い確認</span> <span class="status unconfirmed">店頭在庫未確認</span></div><div class="caution">とても薄く、曲げると割れやすい。持ち帰るときも平らに。切断位置を決める前に切らない。</div></span></label></td><td>赤外線LED列とフォトトランジスタ列をはんだ付けする長い基板。</td><td>マルツで同等以上の長さ・穴ピッチ2.54mmの基板を確認。短い基板を継ぐ場合は位置ずれに注意。</td></tr>
-<tr data-id="mb102"><td><label class="buy"><input type="checkbox"><span><span class="product">MB-102 ブレッドボード ×3</span><div class="meta">165×55mm／単価750円／小計2,250円<br><span class="status confirmed">公式取扱い確認</span> <span class="status unconfirmed">店頭在庫未確認</span></div><div class="caution">830穴級。電源レールが途中で分かれている製品もあるため、使う前に導通を確認する。</div></span></label></td><td>主回路をはんだ付けせず試作・調整する場所。</td><td>マルツEIC16041（165×100mm、2,165円）など。ただし価格と店頭在庫は要確認。</td></tr>
-<tr data-id="tweezers"><td><label class="buy"><input type="checkbox"><span><span class="product">goot TS-10 精密ピンセット ×1</span><div class="meta">520円／千石公式掲載確認<br><span class="status unconfirmed">店頭在庫未確認</span></div><div class="caution">先が細く、左右の先端がずれていないもの。極端に高価な医療・微細作業用は不要。</div></span></label></td><td>小さい部品をつまむ、脚を支える、はんだ付け中の位置調整。</td><td>goot TS-11／TS-12／TS-14など同価格帯の精密ピンセット。先端が太い工作用は避ける。</td></tr>
-<tr data-id="power-switch"><td><label class="buy"><input type="checkbox"><span><span class="product">Nidec 8A2011-Z 電源スイッチ ×1</span><div class="meta">2極双投トグルスイッチ／ON-ON／はんだ端子／640円<br>定格：AC125V 6A、AC250V 3A、DC30V 4A<br>秋葉原本店2階／在庫拠点：秋葉原／管理コード：EEHD-6SHP<br><span class="status confirmed">公式取扱い・価格・定格確認済み</span> <span class="status unconfirmed">店頭棚在庫数量は未確認</span><br><a href="https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=EEHD-6SHP" target="_blank" rel="noopener">千石公式ページ</a></div><div class="caution">モーメンタリ（押している間だけON）は買わない。ON-ONまたはON-OFFで、DC定格を確認する。電池ボックス側スイッチはONに固定し、このスイッチで入切する。端子6個のうち使う端子をテスターの導通で確認し、未使用端子は他配線へ触れないよう絶縁する。パネル穴径と本体奥行きは現物で確認する。</div></span></label></td><td>電池ボックスのプラス線へ直列に入れ、電源を一括入切する。2極なので電池2系統でも1操作で切れ、1系統化した場合は1極だけ使える。</td><td>NKK M-N22S1ES（2極双投、ON-ON、DC30V 4A、取付穴φ6.5、930円）。<span class="status unconfirmed">店頭棚在庫数量は未確認</span><br><a href="https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=EEHD-68GM" target="_blank" rel="noopener">千石公式ページ</a></td></tr>
+<tr data-id="tl074"><td><label class="buy"><input type="checkbox"><span><span class="product"><b class="model">TL074CN</b> ×4</span>
+<!-- 画像出典: 千石電商公式商品ページ EEHD-66W8 -->
+<img class="thumb" src="img/circuit/tl074cn.jpg" alt="TL074CN 公式商品画像" loading="lazy"><span class="src">画像：千石電商公式</span>
+<div class="meta"><b>Texas Instruments</b>／JFET入力／<b>PDIP-14</b>／4回路<br>単価140円／小計560円<br>秋葉原本店 地下1階／在庫拠点：秋葉原／管理コード：<b>EEHD-66W8</b><br><span class="status confirmed">公式取扱い・価格確認</span> <span class="status unconfirmed">店頭棚在庫数量は未確認</span><br><a href="https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=EEHD-66W8" target="_blank" rel="noopener">千石公式ページ</a></div><div class="caution"><b>DIP14</b>。SMD版を買わない。ICの切り欠き・丸印が1番ピンの目印。</div></span></label></td>
+<td>センサー信号の増幅、重心計算、発振回路などに使う4回路オペアンプ。</td>
+<td><ul class="alt">
+<li><b class="model">TL074ACN</b>（千石・252円）：同系統の<b>DIP14・JFET入力・4回路</b>。グレード違いでそのまま使える。棚在庫数量は未確認。</li>
+<li><b class="model">TL084ACN</b>（千石・210円）：<b>DIP14</b>でピン互換候補。オフセット等の特性は違うので完全同一品とは扱わない。棚在庫数量は未確認。</li>
+<li><b class="model">LM324N</b>（千石・105円）：<b>DIP14</b>4回路だがJFET入力ではなく入力バイアス・出力振幅が違う。一部回路向けの条件付き代替で、完全互換ではない。棚在庫数量は未確認。</li>
+</ul><div class="ng"><b>買わない：</b><b class="model">TL074CDR</b>等のSOIC／SMD版、2回路の<b class="model">TL072CP</b>を4回路の直接代替にしない。</div></td></tr>
+
+<tr data-id="tc4066"><td><label class="buy"><input type="checkbox"><span><span class="product"><b class="model">TC4066BP</b> ×3</span>
+<!-- 画像出典: 千石電商公式商品ページ 5Z2W-3DJC -->
+<img class="thumb" src="img/circuit/tc4066bp.jpg" alt="TC4066BP 公式商品画像" loading="lazy"><span class="src">画像：千石電商公式</span>
+<div class="meta">単価63円／小計189円<br><b>東芝</b>／<b>DIP14P</b>／Quad Bilateral Switch／動作供給電圧3〜18V<br>秋葉原本店 地下1階／在庫拠点：秋葉原／管理コード：<b>5Z2W-3DJC</b><br><span class="status confirmed">公式取扱い・価格・地下1階・在庫拠点秋葉原確認済み</span> <span class="status unconfirmed">店頭棚在庫数量は未確認</span><br><a href="https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=5Z2W-3DJC" target="_blank" rel="noopener">千石公式ページ</a></div><div class="caution"><b>DIP14</b>。電源電圧の上限を守る。±12Vの両端24Vをそのままかけない。</div></span></label></td>
+<td>信号を電気的に接続・切断するアナログスイッチ。発振器のリセットやミュートに使う。</td>
+<td><ul class="alt">
+<li><b class="model">CD4066BE</b>（<b>DigiKey</b>日本・税込約181円）：<b>Texas Instruments</b>、<b>14-PDIP</b>、供給3〜18Vで互換。<span class="status online">オンライン販売のみ</span>秋葉原の棚では買えないので、千石で買えなかった場合の後日注文用。</li>
+<li><b class="model">TC4066BP(NF)</b>（マルツ・税込311円）：同一型番の<b>DIP-14</b>だが出荷予定「7営業日程度」の取り寄せ表示。<span class="status online">オンライン／取り寄せ</span>秋葉原営業所の棚在庫は未確認。当日入手は期待しない。</li>
+</ul><div class="ng"><b>買わない：</b><b class="model">74HC4066</b>／<b class="model">CD74HC4066EE4</b>等のHC系（電源電圧条件が違う）、SOP等のSMD版。無ければ無理に別ICを買わず、型番を記録して相談。</div></td></tr>
+
+<tr data-id="ubthn01"><td><label class="buy"><input type="checkbox"><span><span class="product"><b class="model">UB-THN01</b> ×1</span>
+<!-- 画像出典: 千石電商公式商品ページ EEHD-0PSP -->
+<img class="thumb" src="img/circuit/ub-thn01.jpg" alt="UB-THN01 公式商品画像" loading="lazy"><span class="src">画像：千石電商公式</span>
+<div class="meta"><b>サンハヤト</b>／95×190×0.4mm／片面ガラスエポキシ／<b>2.54mmピッチ</b>／1,600円<br>秋葉原本店2階／在庫拠点：秋葉原・大阪／管理コード：<b>EEHD-0PSP</b><br><span class="status confirmed">公式取扱い・価格確認</span> <span class="status unconfirmed">店頭棚在庫数量は未確認</span><br><a href="https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=EEHD-0PSP" target="_blank" rel="noopener">千石公式ページ</a></div><div class="caution">とても薄く、曲げると割れやすい。持ち帰るときも平らに。切断位置を決める前に切らない。</div></span></label></td>
+<td>赤外線LED列とフォトトランジスタ列をはんだ付けする長い基板。</td>
+<td><ul class="alt">
+<li><b class="model">UB-THN01</b>同一品（マルツ・税込1,648円）：<span class="status online">オンライン即納21枚表示</span>秋葉原営業所の棚在庫は未確認。千石で買えなければマルツで聞く。</li>
+<li><b class="model">7062</b>（千石・998円）：両面ガラスエポキシ100×220mm。長さは足りるが本命より厚く硬いので、ハサミ切断はできない前提。<b>2.54mmピッチ</b>か現物で確認。棚在庫数量は未確認。</li>
+<li><b class="model">7063</b>（千石・998円）：両面ガラスエポキシ120×180mm。本命190mmより10mm短いので、センサ列が180mmに収まる場合のみ。棚在庫数量は未確認。</li>
+</ul><div class="ng"><b>買わない：</b><b>2.54mmピッチでない基板</b>、<b class="model">UP-201</b>（115×160mm）等の長さ不足でセンサ列が収まらない基板。短い基板を継ぐ場合は位置ずれに注意。</div></td></tr>
+
+<tr data-id="mb102"><td><label class="buy"><input type="checkbox"><span><span class="product"><b class="model">MB-102</b> ブレッドボード ×3</span>
+<!-- 画像出典: 千石電商公式商品ページ EEHD-4MAL -->
+<img class="thumb" src="img/circuit/mb-102.jpg" alt="MB-102 公式商品画像" loading="lazy"><span class="src">画像：千石電商公式</span>
+<div class="meta">165×55mm／830穴／単価750円／小計2,250円<br>秋葉原本店1階／在庫拠点：秋葉原・大阪／管理コード：<b>EEHD-4MAL</b><br><span class="status confirmed">公式取扱い・価格確認</span> <span class="status unconfirmed">店頭棚在庫数量は未確認</span><br><a href="https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=EEHD-4MAL" target="_blank" rel="noopener">千石公式ページ</a></div><div class="caution">830穴級。電源レールが途中で分かれている製品もあるため、使う前に導通を確認する。</div></span></label></td>
+<td>主回路をはんだ付けせず試作・調整する場所。</td>
+<td><ul class="alt">
+<li><b class="model">SGK-BB8455</b>（千石・450円）：安価なブレッドボード候補。買う前に現物で<b>830穴級・165×55mm級・電源レール</b>か確認すること。棚在庫数量は未確認。</li>
+<li><b class="model">SGK-BB8455CLR</b>（千石・450円）：クリア版。条件は上と同じく現物確認。棚在庫数量は未確認。</li>
+<li><b class="model">EIC16041</b>（型番<b>0165-42-4-16041</b>、マルツ・税込2,165円）：165×100mm・1560穴で本命より大きい。<span class="status online">オンライン取扱い確認</span>秋葉原営業所の棚在庫は未確認。</li>
+</ul><div class="ng"><b>買わない：</b>400穴級のミニブレッドボードを主回路用830穴級の代替にしない。電源レールが途中で分かれている場合は導通確認が必要。</div></td></tr>
+
+<tr data-id="tweezers"><td><label class="buy"><input type="checkbox"><span><span class="product"><b>goot</b> <b class="model">TS-10</b> 精密ピンセット ×1</span>
+<!-- 画像出典: 千石電商公式商品ページ 724A-2BMS -->
+<img class="thumb" src="img/circuit/ts-10.jpg" alt="goot TS-10 公式商品画像" loading="lazy"><span class="src">画像：千石電商公式</span>
+<div class="meta">標準タイプ／520円<br>秋葉原本店1階／在庫拠点：秋葉原／管理コード：<b>724A-2BMS</b><br><span class="status confirmed">公式取扱い・価格確認</span> <span class="status unconfirmed">店頭棚在庫数量は未確認</span><br><a href="https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=724A-2BMS" target="_blank" rel="noopener">千石公式ページ</a></div><div class="caution">先が細く、左右の先端がずれていないもの。極端に高価な医療・微細作業用は不要。</div></span></label></td>
+<td>小さい部品をつまむ、脚を支える、はんだ付け中の位置調整。</td>
+<td><ul class="alt">
+<li><b>goot</b> <b class="model">TS-11</b>（ヨドバシ・561円）：ラージ／ロング（140mm）。<span class="status online">オンライン在庫残少表示</span>池袋店頭の棚在庫は未確認。</li>
+<li><b>goot</b> <b class="model">TS-13</b>（ヨドバシ・580円）：丸口で部品を傷つけにくい。<span class="status online">オンライン取扱い確認</span>池袋店頭の棚在庫は未確認。</li>
+<li><b>goot</b> <b class="model">TS-10</b>同一品（ヨドバシ・565円）：千石で買えなければヨドバシ池袋で探す。棚在庫は未確認。</li>
+</ul><div class="ng"><b>買わない：</b>逆作用タイプ<b class="model">TS-16</b>／<b class="model">TS-17</b>を通常ピンセットのつもりで買わない。先端が太い工作用、先端がずれているものも避ける。</div></td></tr>
+
+<tr data-id="power-switch"><td><label class="buy"><input type="checkbox"><span><span class="product"><b>Nidec</b> <b class="model">8A2011-Z</b> 電源スイッチ ×1</span>
+<!-- 画像出典: 千石電商公式商品ページ EEHD-6SHP -->
+<img class="thumb" src="img/circuit/8a2011-z.jpg" alt="Nidec 8A2011-Z 公式商品画像" loading="lazy"><span class="src">画像：千石電商公式</span>
+<div class="meta">2極双投トグルスイッチ／<b>ON-ON</b>／はんだ端子／640円<br>定格：AC125V 6A、AC250V 3A、<b>DC30V 4A</b><br>秋葉原本店2階／在庫拠点：秋葉原・大阪／管理コード：<b>EEHD-6SHP</b><br><span class="status confirmed">公式取扱い・価格・定格確認済み</span> <span class="status unconfirmed">店頭棚在庫数量は未確認</span><br><a href="https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=EEHD-6SHP" target="_blank" rel="noopener">千石公式ページ</a></div><div class="caution">モーメンタリ（押している間だけON）は買わない。<b>ON-ON</b>または<b>ON-OFF</b>で、DC定格を確認する。電池ボックス側スイッチはONに固定し、このスイッチで入切する。端子6個のうち使う端子をテスターの導通で確認し、未使用端子は他配線へ触れないよう絶縁する。パネル穴径と本体奥行きは現物で確認する。</div></span></label></td>
+<td>電池ボックスのプラス線へ直列に入れ、電源を一括入切する。2極なので電池2系統でも1操作で切れ、1系統化した場合は1極だけ使える。</td>
+<td><ul class="alt">
+<li><b>NKK</b> <b class="model">M-N22S1ES</b>（千石・930円）：2極双投、<b>ON-ON</b>、はんだ端子、<b>DC30V 4A</b>、取付穴φ6.5。棚在庫数量は未確認。<a href="https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=EEHD-68GM" target="_blank" rel="noopener">千石公式ページ</a></li>
+<li><b>Nidec</b> <b class="model">8E2021-Z</b>（千石・735円）：2極双投、<b>ON-OFF-ON</b>（中点OFF）、はんだ端子、<b>DC30V 4A</b>、取付径約φ6.5。中点で止まるとOFFになる点に注意。棚在庫数量は未確認。</li>
+</ul><div class="ng"><b>買わない：</b><b class="model">8Y2021-Z</b>等のモーメンタリ、1極のみの<b class="model">8A1011-Z</b>（2系統を同時に切れない）、DC定格不明品。</div></td></tr>
 </tbody>
 </table>
 </section>
@@ -60,10 +124,28 @@ a{color:#0b57d0}.back{display:inline-block;background:#fff;color:#111;text-decor
 <section class="card">
 <h2>マルツ</h2>
 <table>
-<thead><tr><th>各商品</th><th>役割</th><th>代替品</th></tr></thead>
+<thead><tr><th>各商品</th><th>役割</th><th>代替品（公式取扱い確認済みのみ）</th></tr></thead>
 <tbody>
-<tr data-id="wfr3"><td><label class="buy"><input type="checkbox"><span><span class="product">WAGO WFR-3 ×6</span><div class="meta">単価91円／小計546円<br><span class="status confirmed">公式取扱い確認</span> <span class="status unconfirmed">店頭棚在庫未確認</span></div><div class="caution">3つの穴は内部で全部つながっている。1個には＋だけ、または−だけを入れる。＋と−を同じWFR-3へ入れると短絡する。</div></span></label></td><td>電池や基板の配線を、はんだ付けせず着脱できるようにするコネクタ。</td><td>直接はんだ付けして余長を残す。着脱性は落ちるが回路は成立する。</td></tr>
-<tr data-id="jack"><td><label class="buy"><input type="checkbox"><span><span class="product">MJ-074N ステレオジャック ×1</span><div class="meta">198円<br><span class="status optional">ライン出力用・任意</span> <span class="status unconfirmed">店頭在庫未確認</span></div><div class="caution">3.5mm、ステレオ3極、パネル取付型。モノラルや基板取付専用品と間違えない。</div></span></label></td><td>PCや外部スピーカーへ音を送るライン出力。内蔵スピーカーだけなら不要。</td><td>同条件のパネル取付ステレオジャック。無ければ後日でよい。</td></tr>
+<tr data-id="wfr3"><td><label class="buy"><input type="checkbox"><span><span class="product"><b>WAGO</b> <b class="model">WFR-3</b> ×6</span>
+<!-- 画像出典: マルツ公式商品ページ https://www.marutsu.co.jp/pc/i/2788515/ の公式画像URLを直接参照。ダウンロード時はマルツのアクセス確認画面が返り保存できなかったため、オフラインキャッシュ対象外 -->
+<img class="thumb" src="https://www.marutsu.co.jp/contents/shop/marutsu/img/goods/020/2788515/2788515_2.jpg" alt="WAGO WFR-3 公式商品画像（マルツ公式URL直接参照）" loading="lazy"><span class="src">画像：マルツ公式URL直接参照（保存不可のためオフラインでは表示されない場合あり）</span>
+<div class="meta">3本接続／<b>PSE適合20A/300V</b>／単価税込91円／小計546円<br>マルツコード：<b>M2788-515</b>／むき出し長さ10〜12mm<br><span class="status confirmed">公式取扱い・価格確認</span> <span class="status online">オンライン即納191個／秋葉原営業所在庫5個（12/30 04:12確認）</span> <span class="status unconfirmed">店頭棚に置いてある保証はなし</span><br><a href="https://www.marutsu.co.jp/pc/i/2788515/" target="_blank" rel="noopener">マルツ公式ページ</a></div><div class="caution">3つの穴は内部で全部つながっている。1個には＋だけ、または−だけを入れる。＋と−を同じ<b class="model">WFR-3</b>へ入れると短絡する。透明ハウジング＋オレンジレバーが目印。</div></span></label></td>
+<td>電池や基板の配線を、はんだ付けせず着脱できるようにするコネクタ。</td>
+<td><ul class="alt">
+<li><b>WAGO</b> <b class="model">WFR-2</b>（マルツ・税込75円）：2穴版。2本接続で足りる配線だけに使え、3本分岐の場所では代替にならない。<span class="status online">秋葉原営業所在庫4個表示（12/20時点）</span>棚在庫の保証はなし。</li>
+<li><b>WAGO</b> <b class="model">WFR-5</b>（マルツ・税込151円）：5穴版。余った穴は空けてよいが、＋と−を同じコネクタに入れない条件は同じ。<span class="status online">オンライン取扱い確認・出荷はお問合せ表示</span>営業所在庫は未確認。</li>
+<li><b>WAGO</b> <b class="model">WFR-3BP</b>（マルツ・税込1,014円）：<b class="model">WFR-3</b>の8個入パック。必要数6個に対して割高で「4営業日程度」表示のため、当日入手用ではない。</li>
+</ul><div class="ng"><b>買わない：</b>灰色ハウジングの<b class="model">WF-3</b>等を仕様確認なしに同等扱いしない（より線の条件が違う）。圧着端子専用品、適合電線径が合わないものも不可。最終手段は直接はんだ付けして余長を残す方法で、回路は成立する。</div></td></tr>
+
+<tr data-id="jack"><td><label class="buy"><input type="checkbox"><span><span class="product"><b class="model">MJ-074N</b> ステレオジャック ×1</span>
+<!-- 画像出典: 千石電商公式商品ページ 6AAY-8MM6（同一型番の公式画像） -->
+<img class="thumb" src="img/circuit/mj-074n.jpg" alt="MJ-074N 公式商品画像" loading="lazy"><span class="src">画像：千石電商公式（同一型番）</span>
+<div class="meta"><b>マル信無線電機</b>／3.5mm／ステレオ3極／パネル取付型／非絶縁タイプ／税込198円<br>マルツコード：<b>M9978-</b><br><span class="status confirmed">公式取扱い・価格確認／ライン出力用・購入確定</span> <span class="status online">オンライン即納1,902個／秋葉原営業所在庫7個（12/30 04:12確認）</span> <span class="status unconfirmed">店頭棚に置いてある保証はなし</span><br><a href="https://www.marutsu.co.jp/pc/i/9978/" target="_blank" rel="noopener">マルツ公式ページ</a></div><div class="caution">3.5mm、ステレオ3極、パネル取付型。モノラルや基板取付専用品と間違えない。取付穴径は現物で確認する。</div></span></label></td>
+<td>PCや外部スピーカーへ音を送るライン出力。購入確定。</td>
+<td><ul class="alt">
+<li><b>マル信無線電機</b> <b class="model">MJ-073H</b>（マルツ・税込198円）：3.5mmステレオ・パネル取付の<b>絶縁型</b>。スリーブ端子がパネルに接続されないのでGNDループ対策になるが、配線は端子へ直接つなぐ前提。取付径は現物確認。<span class="status online">オンライン即納1,155個表示</span>営業所棚在庫は未確認。</li>
+<li><b class="model">MJ-074N</b>同一品（千石・200円）：秋葉原2号店2階、在庫拠点は大阪／秋葉原2号店、取付径約6mm。棚在庫数量は未確認。</li>
+</ul><div class="ng"><b>買わない：</b>モノラルジャック、4極ジャック、基板取付専用品、プラグ側の<b class="model">MP-</b>系型番。</div></td></tr>
 </tbody>
 </table>
 </section>
@@ -71,11 +153,37 @@ a{color:#0b57d0}.back{display:inline-block;background:#fff;color:#111;text-decor
 <section class="card">
 <h2>ヨドバシ池袋</h2>
 <table>
-<thead><tr><th>各商品</th><th>役割</th><th>代替品</th></tr></thead>
+<thead><tr><th>各商品</th><th>役割</th><th>代替品（公式取扱い確認済みのみ）</th></tr></thead>
 <tbody>
-<tr data-id="tester"><td><label class="buy"><input type="checkbox"><span><span class="product">A&amp;D AD-5503 テスター ×1</span><div class="meta">4,140円<br><span class="status confirmed">公式取扱い確認</span> <span class="status unconfirmed">池袋店頭在庫未確認</span></div><div class="caution">電圧・抵抗・導通・周波数を測れるもの。通電前に電圧と短絡を確認するために必須。</div></span></label></td><td>電源電圧、配線ミス、抵抗値、発振周波数の確認。</td><td>マルツLDM-81D（4,002円）または千石CDM-45（4,725円）。CDM-45は周波数測定なし。</td></tr>
-<tr data-id="solder"><td><label class="buy"><input type="checkbox"><span><span class="product">goot SD-82 はんだ ×1</span><div class="meta">鉛入り、φ0.8mm、約4.1m／580円<br><span class="status confirmed">公式取扱い確認</span> <span class="status unconfirmed">池袋店頭在庫未確認</span></div><div class="caution">鉛入りなので作業後は手を洗う。煙を吸わないよう換気する。鉛フリーは初心者には溶かしにくい場合がある。</div></span></label></td><td>LED列・センサー列などを基板へ接合する。</td><td>鉛入りφ0.8〜1.0mmのはんだ。太すぎるもの、配管用、ヤニなしは避ける。</td></tr>
-<tr data-id="braid"><td><label class="buy"><input type="checkbox"><span><span class="product">goot CP-2015 はんだ吸取線 ×1</span><div class="meta">幅2.0mm、長さ1.5m／214円<br><span class="status confirmed">公式取扱い確認</span> <span class="status unconfirmed">池袋店頭在庫未確認</span></div><div class="caution">フラックス入りの電子工作用。失敗したはんだを吸い取る修正用品。</div></span></label></td><td>付けすぎたはんだや短絡の修正。</td><td>同等幅のフラックス入り吸取線。無くても製作はできるが修正が難しくなる。</td></tr>
+<tr data-id="tester"><td><label class="buy"><input type="checkbox"><span><span class="product"><b>A&amp;D</b> <b class="model">AD-5503</b> テスター ×1</span>
+<!-- 画像出典: ヨドバシ公式商品ページ 100000001007265641 -->
+<img class="thumb" src="img/circuit/ad-5503.jpg" alt="A&D AD-5503 公式商品画像" loading="lazy"><span class="src">画像：ヨドバシ公式</span>
+<div class="meta">3999カウント／オートレンジ／導通・周波数・ダイオード・容量測定／税込4,140円<br><span class="status confirmed">公式取扱い・価格確認</span> <span class="status online">オンライン通常2〜6日以内発送・店舗受け取り可能表示</span> <span class="status unconfirmed">池袋店頭棚在庫は未確認</span><br><a href="https://www.yodobashi.com/product/100000001007265641/" target="_blank" rel="noopener">ヨドバシ公式ページ</a></div><div class="caution">電圧・抵抗・導通・周波数を測れるもの。通電前に電圧と短絡を確認するために必須。</div></span></label></td>
+<td>電源電圧、配線ミス、抵抗値、発振周波数の確認。</td>
+<td><ul class="alt">
+<li><b>Linkman</b> <b class="model">LDM-81D</b>（マルツ・税込4,002円）：3999カウント、周波数30MHzレンジ、容量測定あり。<span class="status online">オンライン即納232台表示</span>秋葉原営業所の棚在庫は未確認。</li>
+<li><b>カスタム</b> <b class="model">CDM-45</b>（ヨドバシ・税込4,000円）：直流／交流電圧・抵抗・導通ブザー・ダイオードあり、<b>周波数測定なし</b>。池袋店頭棚在庫は未確認。なお千石の<b class="model">CDM-45</b>（4,725円）は在庫拠点が大阪表示なので秋葉原入手は期待しない。</li>
+</ul><div class="ng"><b>買わない：</b>校正証明書付きの高額版（<b class="model">AD5503-00A00</b>等）、電圧検知ペンだけのもの、導通ブザーがないもの。</div></td></tr>
+
+<tr data-id="solder"><td><label class="buy"><input type="checkbox"><span><span class="product"><b>goot</b> <b class="model">SD-82</b> はんだ ×1</span>
+<!-- 画像出典: ヨドバシ公式商品ページ 100000001007890550 -->
+<img class="thumb" src="img/circuit/sd-82.jpg" alt="goot SD-82 公式商品画像" loading="lazy"><span class="src">画像：ヨドバシ公式</span>
+<div class="meta">鉛入り60Sn/40Pb、φ0.8mm、約4.1m／税込580円<br><span class="status confirmed">公式取扱い・価格確認</span> <span class="status online">オンライン在庫あり・店舗受け取り可能表示</span> <span class="status unconfirmed">池袋店頭棚在庫は未確認</span><br><a href="https://www.yodobashi.com/product/100000001007890550/" target="_blank" rel="noopener">ヨドバシ公式ページ</a></div><div class="caution">鉛入りなので作業後は手を洗う。煙を吸わないよう換気する。鉛フリーは初心者には溶かしにくい場合がある。</div></span></label></td>
+<td>LED列・センサー列などを基板へ接合する。</td>
+<td><ul class="alt">
+<li><b>goot</b> <b class="model">SD-83</b>（ヨドバシ・税込582円）：電子工作用・φ1.0mm・鉛入りヤニ入り。本命より少し太いが用途は合う。<span class="status online">オンライン在庫あり表示</span>池袋棚在庫は未確認。</li>
+<li><b>goot</b> <b class="model">SD-81</b>（ヨドバシ・税込510円）：高密度実装用・φ0.6mm・鉛入り。細かい作業向けで供給量は少なめ。<span class="status online">オンライン在庫残少表示</span>池袋棚在庫は未確認。</li>
+</ul><div class="ng"><b>買わない：</b>板金用<b class="model">SD-88</b>、ステンレス用<b class="model">SD-89</b>、太すぎる模型工作用、ヤニなし、配管用。</div></td></tr>
+
+<tr data-id="braid"><td><label class="buy"><input type="checkbox"><span><span class="product"><b>goot</b> <b class="model">CP-2015</b> はんだ吸取線 ×1</span>
+<!-- 画像出典: ヨドバシ公式商品ページ 100000001001987582 -->
+<img class="thumb" src="img/circuit/cp-2015.jpg" alt="goot CP-2015 公式商品画像" loading="lazy"><span class="src">画像：ヨドバシ公式</span>
+<div class="meta">幅2.0mm、長さ1.5m、フラックス入り／税込214円<br><span class="status confirmed">公式取扱い・価格確認</span> <span class="status online">オンライン在庫あり・店舗受け取り可能表示</span> <span class="status unconfirmed">池袋店頭棚在庫は未確認</span><br><a href="https://www.yodobashi.com/product/100000001001987582" target="_blank" rel="noopener">ヨドバシ公式ページ</a></div><div class="caution">フラックス入りの電子工作用。失敗したはんだを吸い取る修正用品。</div></span></label></td>
+<td>付けすぎたはんだや短絡の修正。</td>
+<td><ul class="alt">
+<li><b>goot</b> <b class="model">CP-3015</b>（ヨドバシ・税込260円）：幅3.0mm・長さ1.5m。広いランドの修正向きで、細かい箇所では当てにくい。<span class="status online">オンライン在庫あり表示</span>池袋棚在庫は未確認。</li>
+<li><b>goot</b> <b class="model">CP-1515</b>（ヨドバシ・税込260円）：幅1.5mm・長さ1.5m。細かいランド向き。<span class="status online">オンライン在庫残少表示</span>池袋棚在庫は未確認。</li>
+</ul><div class="ng"><b>買わない：</b>10個入の<b class="model">CP-3015-10</b>（2,780円）を単品と間違えない。フラックスなしの銅編組線も避ける。</div></td></tr>
 </tbody>
 </table>
 </section>
@@ -83,8 +191,8 @@ a{color:#0b57d0}.back{display:inline-block;background:#fff;color:#111;text-decor
 <section class="card danger">
 <h2>作業時の重要注意</h2>
 <ul>
-<li><b>こて先:</b> PX-211にはPX-28RTシリーズが対応。購入済みPX-28RT-3BCも使えるが太めで、ICやユニバーサル基板の細かい作業には標準のS2Cの方が向く。ただし今回は買い足し必須ではない。3BCで隣のランドまで温めすぎないよう注意。</li>
-<li><b>電源:</b> 単三4本直列をDC-DCへ接続しない。LM386へ±12Vの両端24Vをかけない。電池を入れる前に、＋／−と電圧をテスターで確認する。</li>
+<li><b>こて先:</b> <b class="model">PX-211</b>には<b class="model">PX-28RT</b>シリーズが対応。購入済み<b class="model">PX-28RT-3BC</b>も使えるが太めで、ICやユニバーサル基板の細かい作業には標準の<b>S2C</b>の方が向く。ただし今回は買い足し必須ではない。3BCで隣のランドまで温めすぎないよう注意。</li>
+<li><b>電源:</b> 単三4本直列をDC-DCへ接続しない。<b class="model">LM386</b>へ±12Vの両端24Vをかけない。電池を入れる前に、＋／−と電圧をテスターで確認する。</li>
 <li><b>IC:</b> 向きを間違えると壊れることがある。切り欠き・丸印と回路図の1番ピンを合わせる。通電中には抜き差ししない。</li>
 <li><b>静電気:</b> ICを触る前に金属部分へ触れて体の静電気を逃がす。部品を衣類やプラスチックの上でこすらない。</li>
 <li><b>はんだ付け:</b> こて先は高温。置き場所を決め、コードを引っかけない。煙は換気し、鉛入りはんだ使用後は手を洗う。</li>
@@ -95,7 +203,8 @@ a{color:#0b57d0}.back{display:inline-block;background:#fff;color:#111;text-decor
 <section class="card ok">
 <h2>今日買わなくてよいもの</h2>
 <p>MDF、ネジ、L金具、スペーサー、結束用品などの筐体・固定用品は後日でよいです。回路の実寸が分かってから買う方が無駄がありません。</p>
-<p class="small">在庫表示の扱い: マルツの営業所在庫やオンライン即納は、秋葉原本店の棚に必ずあるという意味ではありません。千石・ヨドバシも店頭在庫未確認です。</p>
+<p class="small">在庫表示の扱い: マルツの「即納在庫数」「秋葉原営業所在庫」はオンライン／営業所の在庫で、秋葉原本店の棚に必ず置いてあるという意味ではありません。千石の「在庫拠点」「取扱フロア」も棚在庫数量の保証ではありません。ヨドバシの「在庫あり」「店舗受け取り可能」も池袋店頭の棚在庫の保証ではありません。商品画像は各公式ページのもので、出典は画像下とHTMLコメントに残しています（<b class="model">WFR-3</b>のみマルツのアクセス確認で保存できず公式URL直接参照）。</p>
+<a class="navbtn" href="index.html">← 既存リスト（12/29 秋月ほか全109項目）へ戻る<small>タップで移動。購入チェックはこのページ側に保存されます</small></a>
 </section>
 </main>
 <script>
